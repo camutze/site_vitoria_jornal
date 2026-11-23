@@ -6,7 +6,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 
 /* ---------- Cabeçalho que fica sólido ao rolar ---------- */
 #header.is-solid {
-  background: rgba(20, 64, 15, 0.95);
+  background: rgba(20, 64, 15, 0.96);
   backdrop-filter: blur(8px);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
 }
@@ -19,6 +19,35 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 }
 .nav-link:hover { color: #E8A94B; }
 .nav-link:hover::after { width: 100%; }
+
+/* ---------- Destaque exclusivo na palavra "SEM" do título ---------- */
+.highlight-sem {
+  position: relative;
+  display: inline-block;
+  color: #E8A94B;
+  transition: color .25s ease, text-shadow .25s ease;
+}
+.highlight-sem::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.04em;
+  height: 0.08em;
+  background: #E8A94B;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform .35s cubic-bezier(.16, 1, .3, 1);
+}
+.highlight-sem:hover,
+.highlight-sem:focus-visible {
+  color: #fff;
+  text-shadow: 0 0 24px rgba(232, 169, 75, 0.9);
+}
+.highlight-sem:hover::after,
+.highlight-sem:focus-visible::after {
+  transform: scaleX(1);
+}
 
 /* ---------- Botões ---------- */
 .btn-primary {
@@ -40,7 +69,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 .reveal.is-visible { opacity: 1; transform: none; }
 
 /* Bloco que entra da esquerda: rápido no início, suave no fim */
-.reveal-left { opacity: 0; transform: translateX(-120%); transition: opacity .9s ease, transform .9s cubic-bezier(.16, 1, .3, 1); }
+.reveal-left { opacity: 0; transform: translateX(-80px); transition: opacity .85s ease, transform .85s cubic-bezier(.16, 1, .3, 1); }
 .reveal-left.is-visible { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -65,8 +94,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
-.tl-item { position: relative; flex: 0 0 150px; padding-top: 3rem; text-align: center; scroll-snap-align: center; cursor: pointer; }
-.tl-item::before { /* linha horizontal */
+.tl-item { position: relative; flex: 0 0 155px; padding-top: 3rem; text-align: center; scroll-snap-align: center; cursor: pointer; }
+.tl-item::before {
   content: ""; position: absolute; top: 14px; left: 0; right: 0; height: 2px; background: #6B7A2F;
 }
 .tl-dot {
@@ -85,27 +114,15 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   box-shadow: 0 6px 16px rgba(0,0,0,.2); transition: background .25s ease, transform .25s ease;
 }
 .tl-arrow { top: 0; }
-.car-arrow { top: 50%; transform: translateY(-50%); }
+.car-arrow { top: 42%; transform: translateY(-50%); }
 .tl-arrow:hover, .car-arrow:hover { background: #E8A94B; color: #14400F; }
 
 /* ---------- Carrossel ---------- */
-.car-slide { flex: 0 0 85%; scroll-snap-align: center; overflow: hidden; border-radius: 1.25rem; }
+.car-slide { flex: 0 0 88%; scroll-snap-align: center; overflow: hidden; border-radius: 1.25rem; background: #F6F1E7; box-shadow: 0 6px 20px rgba(20,64,15,.08); }
 .car-slide img { transition: transform .8s ease; }
-.car-slide:hover img { transform: scale(1.06); }
+.car-slide:hover img { transform: scale(1.04); }
 @media (min-width: 640px)  { .car-slide { flex-basis: 48%; } }
 @media (min-width: 1024px) { .car-slide { flex-basis: 32%; } }
-
-/* ---------- Imagens decorativas com borda esmaecida ---------- */
-.mask-fade {
-  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
-          mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
-}
-
-/* ---------- Aspas grandes da citação ---------- */
-.quote-mark {
-  position: absolute; left: 50%; top: -3.2rem; transform: translateX(-50%);
-  font-size: 7rem; line-height: 1; color: #E8A94B; font-family: Georgia, serif; opacity: .9;
-}
 
 /* ---------- Efeito "escrita jornalística" ---------- */
 .typing::after { content: "▍"; margin-left: 2px; color: #E8A94B; animation: blink 1s steps(1) infinite; }
@@ -116,10 +133,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 
 /* ---------- Vídeos / players ---------- */
 .video-box { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 1rem; background: #000; box-shadow: 0 12px 32px rgba(0,0,0,.25); }
-.video-box iframe, .video-box img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.video-box img { object-fit: cover; opacity: .75; }
-.video-placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem; color: #fff; font-size: .75rem; text-align: center; padding: 1rem; }
-.play-icon { width: 3.5rem; height: 3.5rem; border-radius: 999px; background: #E8A94B; display: flex; align-items: center; justify-content: center; color: #14400F; }
+.video-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 /* ---------- Cadeado (relatórios) ---------- */
 .lock-card { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 1rem; box-shadow: 0 10px 28px rgba(20,64,15,.18); }
@@ -133,7 +147,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 .lock-card:hover .lock-badge { transform: translate(-50%, -50%) scale(1.12); background: #E8A94B; color: #14400F; }
 
 /* ---------- Galeria ---------- */
-.gal-card { overflow: hidden; border-radius: 1rem; background: #fff; box-shadow: 0 8px 26px rgba(20,64,15,.08); transition: transform .3s ease, box-shadow .3s ease; }
+.gal-card { overflow: hidden; border-radius: 1rem; background: #F6F1E7; box-shadow: 0 8px 26px rgba(20,64,15,.08); transition: transform .3s ease, box-shadow .3s ease; }
 .gal-card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(20,64,15,.15); }
 .gal-card button { display: block; width: 100%; overflow: hidden; }
 .gal-card img { aspect-ratio: 4 / 3; width: 100%; object-fit: cover; transition: transform .6s ease; }
