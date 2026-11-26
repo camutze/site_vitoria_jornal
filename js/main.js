@@ -1,61 +1,54 @@
 /* =====================================================
-   ILHA SEM ESTADO? — interações (Vanilla JS)
+   ILHA SEM ESTADO? — interações (JavaScript puro)
    Edite os blocos de CONFIGURAÇÃO abaixo para trocar
    conteúdos sem mexer no resto do código.
    ===================================================== */
 
-/* ---------------------- CONFIGURAÇÃO ---------------------- */
 
-// Vídeo de destaque (yt_01): Entrevista com professor e historiador Zé Muniz
-const YT_DESTAQUE = 'AKAWWUSCmUQ';
+/* ====================== CONFIGURAÇÃO ====================== */
 
-// Entrevistas (Página 4 — Conheça a história dos moradores)
+// Entrevistas em vídeo (seção "Conheça a história dos moradores")
+// yt = ID do vídeo no YouTube (o trecho depois de youtu.be/)
 const MORADORES = [
   {
     yt: 'wUAblKFNSvw',
-    url: 'https://youtu.be/wUAblKFNSvw',
     titulo: 'Entrevista com Jessica Ritta, mãe e avó',
     texto: 'Jéssica Ritta, sua mãe e sua avó compartilham histórias, memórias e experiências de vida na Ilha das Peças. Da infância às experiências da vida adulta, passando pela formação de suas famílias e pela criação dos filhos, as três mulheres ajudam a compreender o papel dos vínculos familiares, da convivência comunitária e dos conhecimentos transmitidos entre gerações, que contribuem para manter viva a memória e a identidade caiçara.'
   },
   {
     yt: 'AKAWWUSCmUQ',
-    url: 'https://youtu.be/AKAWWUSCmUQ',
     titulo: 'Entrevista com professor e historiador Zé Muniz',
     texto: 'O professor de História e pesquisador José Carlos Muniz, conhecido como Zé Muniz, compartilha reflexões sobre a história, a identidade e a cultura caiçara do litoral do Paraná. A formação histórica do município, a contribuição dos povos indígenas, africanos, portugueses e de diferentes grupos de imigrantes para a construção das comunidades locais. E o fandango caiçara, a rabeca, a música e a religiosidade, refletindo sobre as transformações culturais ao longo do tempo.'
   },
   {
     yt: 'cKqHtDS-LjY',
-    url: 'https://youtu.be/cKqHtDS-LjY',
     titulo: 'Entrevista com Renato Caiçara',
     texto: 'Renato Caiçara, morador da comunidade e coordenador do Fórum de Povos e Comunidades Tradicionais de Guaraqueçaba, fala sobre suas raízes indígenas, os saberes caiçaras e sua trajetória de vida, marcada pela relação com o território e pela luta para manter viva a cultura de seu povo. Aborda a especulação imobiliária, regularização fundiária e a educação na Vila.'
   },
   {
     yt: 'hFB299iFz4w',
-    url: 'https://youtu.be/hFB299iFz4w',
     titulo: 'Entrevista com Carmen Maria do Rosário',
     texto: 'Carmen compartilha sua trajetória de vida na comunidade onde mora há 37 anos. Relembra o surgimento e a evolução do empreendimento comunitário e da cooperativa local. O projeto teve início com a união de 42 mulheres, esposas de pescadores. Atualmente trabalham com gastronomia, com a produção artesanal de pães, e almoço para venda.'
   },
   {
     yt: 'zTQjd9CEktc',
-    url: 'https://youtu.be/zTQjd9CEktc',
     titulo: 'Entrevista com Mariana Balduzzi',
-    texto: 'Mariana, médica e moradora da Vila das Peças, compartilha sobre a realidade da saúde em comunidades isoladas. Trabalhava no atendimento de 15 comunidades caiçaras. Conta que cuidar da saúde nesses lugares, compreendendo o estilo de vida e as dificuldades do território. Destaca o aprendizado diário e a troca com a comunidade e diz sua visão para o futuro da comunidade.'
+    texto: 'Mariana, médica e moradora da Vila das Peças, comaprtilha sobre a realidade da saúde em comunidades isoladas. Trabalhava no atendimento de 15 comunidades caiçaras. Conta que cuidar da saúde nesses lugares, compreendendo o estilo de vida e as dificuldades do território. Destaca o aprendizado diário e a troca com a comunidade e diz sua visão para o futuro da comunidade.'
   },
   {
     yt: 'RhN_nXXDHvw',
-    url: 'https://youtu.be/RhN_nXXDHvw',
     titulo: 'Entrevista com Celso Roberto Xavier',
     texto: 'Celso Roberto Xavier, nativo da Ilha das Peças, no litoral do Paraná, conta sua trajetória de vida, entre as lembranças da infância na ilha, os anos dedicados ao comércio e o retorno às suas origens para abrir um restaurante local. Conversamos sobre os desafios de empreender diante do isolamento geográfico, desde os limites da rede de captação de água até as adaptações necessárias para garantir a qualidade no comércio.'
   }
 ];
 
-// Podcast no Spotify (Página 5)
+// Podcast no Spotify — spotify = ID do episódio (o trecho depois de /episode/)
 const PODCASTS = [
   {
     spotify: '5hqjtqMHMFPokijffcoosE',
     url: 'https://open.spotify.com/episode/5hqjtqMHMFPokijffcoosE?si=m0iFgGYIRbev7DXct6RKfg',
     titulo: 'A história antes do descobrimento',
-    texto: 'No episódio de abertura te apresento a história de surgimento da região, entre as 57 ilhas que compõem o litoral paranaense, até chegar à Ilha das Peças.'
+    texto: 'No episódio de abertura te apresento a história de sugirmento da região, entre as 57 ilhas que compõem o litoral paranaese, até chegar à Ilha das Peças.'
   },
   {
     spotify: '3NkjeZ7gUK1BFl9ZszSSZX',
@@ -65,7 +58,7 @@ const PODCASTS = [
   },
   {
     spotify: '5Wv0wGQ6ldHx7bWZLdSGPN',
-    url: 'https://open.spotify.com/episode/5Wv0wGQ6ldHx7bWZLdSGPN?si=ff312d0576f400f',
+    url: 'https://open.spotify.com/episode/5Wv0wGQ6ldHx7bWZLdSGPN?si=ff312d50576f400f',
     titulo: 'Quanto vale seu terreno',
     texto: 'Converso com Eduardo Vedor de Paulo, geógrafo e professor da Universidade Federal do Paraná. A conversa passa pela criação do Parque Nacional do Superagui, pelas regras das unidades de conservação e pelos desafios da regularização fundiária.'
   },
@@ -83,13 +76,13 @@ const PODCASTS = [
   }
 ];
 
-// Carrossel da Comunidade e Cultura (./src/carrossel/foto_1.jpg ... foto_12.jpg)
+// Carrossel "Conheça a comunidade e a sua cultura" (./src/carrossel/)
 const CAROUSEL_SLIDES = [
   { src: './src/carrossel/foto_1.jpg',  legenda: 'Cemitério da Ilha das Peças. Autoria da foto: Daniel Chapaval' },
   { src: './src/carrossel/foto_2.jpg',  legenda: 'Letreiro turístico na Cooperativa, em frente ao trapiche.' },
   { src: './src/carrossel/foto_3.jpg',  legenda: 'Autoria da foto: Vitória Smarci' },
   { src: './src/carrossel/foto_4.jpg',  legenda: 'Pescadores observam o mar. Autoria da foto: Daniel Chapaval' },
-  { src: './src/carrossel/foto_5.jpg',  legenda: 'Renato Caiçara mostrando a torre do Mato da Ilha que fazia parte de um antigo sistema de controle e vigilância da navegação na baía de Paranaguá. Autoria da foto: Daniel Chapaval' },
+  { src: './src/carrossel/foto_5.jpg',  legenda: 'Renato Caiçara mostrando a torre do Mato da Ilha que fazia parte de um antigo sistema de controle e vigilância da navegação na baía de Paranaguá.Autoria da foto: Daniel Chapaval' },
   { src: './src/carrossel/foto_6.jpg',  legenda: 'Autoria da foto: Vitória Smarci' },
   { src: './src/carrossel/foto_7.jpg',  legenda: 'Campo de futebol da Vila. Autoria da foto: Vitória Smarci' },
   { src: './src/carrossel/foto_8.jpg',  legenda: 'Jessica Ritta e sua família. Autoria da foto: Vitória Smarci' },
@@ -99,217 +92,238 @@ const CAROUSEL_SLIDES = [
   { src: './src/carrossel/foto_12.jpg', legenda: 'Aparição da baleia que visita a Ilha. Autoria da foto: Daniel Chapaval' }
 ];
 
-// Galeria de Fotos (./src/galeria/) — SOMENTE AS FOTOS SEM LEGENDAS
+// Galeria de fotos (./src/galeria/) — SOMENTE AS FOTOS, SEM LEGENDAS
 const GALERIA_FOTOS = [
-  './src/galeria/foto_2.jpg',
-  './src/galeria/foto_3.jpg',
-  './src/galeria/foto_4.jpg',
-  './src/galeria/foto_6.jpg',
-  './src/galeria/foto_8.jpg',
-  './src/galeria/foto_8(1).jpg',
-  './src/galeria/foto_9.jpg',
-  './src/galeria/foto_10.jpg',
-  './src/galeria/foto_11.jpg',
-  './src/galeria/foto_12.jpg',
-  './src/galeria/foto_13.jpg',
-  './src/galeria/foto_14.jpg',
-  './src/galeria/foto_16.jpg',
-  './src/galeria/foto_17.jpg',
-  './src/galeria/foto_18.jpg',
-  './src/galeria/foto_19.jpg',
-  './src/galeria/foto_22.jpg',
-  './src/galeria/foto_23.jpg',
-  './src/galeria/foto_24.jpg',
-  './src/galeria/foto_25.jpg',
-  './src/galeria/foto_26.jpg',
-  './src/galeria/foto_27.jpg',
-  './src/galeria/foto_28.jpg',
-  './src/galeria/foto_30.jpg',
-  './src/galeria/foto_31.jpg',
-  './src/galeria/foto_32.jpg',
-  './src/galeria/foto_33.jpg',
-  './src/galeria/foto_34.jpg',
-  './src/galeria/foto_37.jpg',
-  './src/galeria/foto_40.jpg',
-  './src/galeria/foto_42.jpg',
-  './src/galeria/foto_43.jpg',
-  './src/galeria/foto_44.jpg',
-  './src/galeria/foto_45.jpg',
-  './src/galeria/foto_46.jpg',
-  './src/galeria/foto_47.jpg',
-  './src/galeria/foto_48.jpg',
-  './src/galeria/foto_51.jpg',
-  './src/galeria/foto_53.jpg',
-  './src/galeria/foto_54.jpg',
-  './src/galeria/foto_55.jpg',
-  './src/galeria/foto_56.jpg',
-  './src/galeria/foto_57.jpg',
-  './src/galeria/foto_58.jpg',
-  './src/galeria/foto_59.jpg',
-  './src/galeria/foto_60.jpg',
-  './src/galeria/foto_61.jpg',
-  './src/galeria/foto_62.jpg',
-  './src/galeria/foto_63.jpg',
-  './src/galeria/foto_64.jpg',
-  './src/galeria/foto_65.jpg',
-  './src/galeria/foto_66.jpg',
-  './src/galeria/foto_67.jpg',
-  './src/galeria/foto_68.jpg',
-  './src/galeria/foto_69.jpg',
-  './src/galeria/foto_70.jpg',
-  './src/galeria/foto_71.jpg',
-  './src/galeria/foto_72.jpg',
-  './src/galeria/foto_73.jpg',
-  './src/galeria/foto_74.jpg',
-  './src/galeria/foto_75.jpg',
-  './src/galeria/foto_76.jpg',
-  './src/galeria/foto_77.jpg',
-  './src/galeria/foto_78.jpg',
-  './src/galeria/foto_79.jpg'
-];
+  'foto_2.jpg', 'foto_3.jpg', 'foto_4.jpg', 'foto_6.jpg', 'foto_8.jpg', 'foto_8(1).jpg', 'foto_9.jpg',
+  'foto_10.jpg', 'foto_11.jpg', 'foto_12.jpg', 'foto_13.jpg', 'foto_14.jpg', 'foto_16.jpg', 'foto_17.jpg',
+  'foto_18.jpg', 'foto_19.jpg', 'foto_22.jpg', 'foto_23.jpg', 'foto_24.jpg', 'foto_25.jpg', 'foto_26.jpg',
+  'foto_27.jpg', 'foto_28.jpg', 'foto_30.jpg', 'foto_31.jpg', 'foto_32.jpg', 'foto_33.jpg', 'foto_34.jpg',
+  'foto_37.jpg', 'foto_40.jpg', 'foto_42.jpg', 'foto_43.jpg', 'foto_44.jpg', 'foto_45.jpg', 'foto_46.jpg',
+  'foto_47.jpg', 'foto_48.jpg', 'foto_51.jpg', 'foto_53.jpg', 'foto_54.jpg', 'foto_55.jpg', 'foto_56.jpg',
+  'foto_57.jpg', 'foto_58.jpg', 'foto_59.jpg', 'foto_60.jpg', 'foto_61.jpg', 'foto_62.jpg', 'foto_63.jpg',
+  'foto_64.jpg', 'foto_65.jpg', 'foto_66.jpg', 'foto_67.jpg', 'foto_68.jpg', 'foto_69.jpg', 'foto_70.jpg',
+  'foto_71.jpg', 'foto_72.jpg', 'foto_73.jpg', 'foto_74.jpg', 'foto_75.jpg', 'foto_76.jpg', 'foto_77.jpg',
+  'foto_78.jpg', 'foto_79.jpg'
+].map(nome => './src/galeria/' + nome);
 
-// Linha do tempo histórica da região das ilhas
+// Quantas fotos aparecem na prévia da galeria na página inicial
+const GALERIA_PREVIA_QTD = 9;
+
+// Linha do tempo histórica da região das ilhas (dados corretos enviados no PDF)
 const TIMELINE = [
-  { ano: '7 a 3 mil anos atrás', titulo: 'Presença de sambaquis', texto: 'Os sambaquis registram a presença dos primeiros povos no litoral.' },
-  { ano: '1800', titulo: 'Uso dos rios navegáveis', texto: 'Os rios passam a ser utilizados como vias de navegação e de acesso ao território.' },
-  { ano: '1850 a 1930', titulo: 'Migração interna', texto: 'Famílias migram para a região da Ponta das Peças.' },
-  { ano: '1880', titulo: 'Construção da 1ª igreja', texto: 'A primeira igreja marca a organização da vida comunitária.' },
-  { ano: '1905', titulo: '1ª Festa de São Sebastião', texto: 'Realização da primeira festa religiosa da comunidade.' },
-  { ano: '1930', titulo: 'Primeiro barco a motor', texto: 'A chegada do primeiro barco a motor transforma o deslocamento e a pesca.' },
-  { ano: '1936', titulo: 'Campo de futebol', texto: 'Construção do campo de futebol, espaço de encontro da comunidade.' },
-  { ano: '1948', titulo: 'Abertura do Canal do Varadouro', texto: 'O canal altera as rotas de navegação da região.' },
-  { ano: '1970', titulo: 'Mudanças na pesca', texto: 'A atividade pesqueira passa por transformações importantes.' },
-  { ano: '1980', titulo: 'Casas de veraneio', texto: 'Início da construção das casas de veraneio.' },
-  { ano: '1982', titulo: 'Escola Municipal', texto: 'Oficialização da escola municipal da comunidade.' },
-  { ano: '1985', titulo: 'Aparelhos telefônicos', texto: 'Instalação dos primeiros aparelhos telefônicos.' },
-  { ano: '1989', titulo: 'Parque Nacional de Superagui', texto: 'Criação do Parque Nacional de Superagui, que preserva a Mata Atlântica e os modos de vida tradicionais.' },
-  { ano: '1994', titulo: 'Chegada da energia elétrica', texto: 'A energia elétrica chega à comunidade; é criada a Associação de Moradores da Vila das Peças.' },
-  { ano: '1997', titulo: 'Clube de Mulheres', texto: 'Criação do Clube de Mulheres da Vila das Peças.' },
-  { ano: '2000', titulo: 'Casas de alvenaria', texto: 'Construção das novas casas de alvenaria.' },
-  { ano: '2003', titulo: 'Novas atividades', texto: 'Início de novas atividades comunitárias e de turismo.' },
-  { ano: '2007', titulo: 'Posto de Saúde', texto: 'Abertura do Posto de Saúde e chegada da internet via rádio.' },
-  { ano: '2022', titulo: 'Comunidade de Vila das Peças', texto: 'Criação da Comunidade de Vila das Peças.' }
+  { ano: '7 a 3 mil anos atrás', texto: 'Presença de sambaquis' },
+  { ano: '1800', texto: 'Utilização da ilha como fazenda escravagista' },
+  { ano: '1880', texto: 'Construção da 1ª igreja' },
+  { ano: '1900', texto: 'Realização do 1º Festejo de São Sebastião' },
+  { ano: '1900 a 1930', texto: 'Migração interna da região de Guarituba para a região de Ponta das Peças' },
+  { ano: '1930', texto: 'Chegada do primeiro barco a motor' },
+  { ano: '1936', texto: 'Construção do campo de futebol' },
+  { ano: '1946', texto: 'Abertura do Canal de Varadouro' },
+  { ano: '1970', texto: 'Soltura de cerca de 500 búfalos no território' },
+  { ano: '1980', texto: 'Início da construção de casas de veraneio' },
+  { ano: '1982', texto: 'Oficialização da Escola Municipal Alice da Silva Sobrinho' },
+  { ano: '1985', texto: 'Instalação de aparelhos telefônicos' },
+  { ano: '1989', texto: 'Criação do Parque Nacional de Superagui' },
+  { ano: '1994', texto: 'Criação da Associação de Moradores da Vila das Peças; Chegada da energia elétrica na comunidade' },
+  { ano: '1997', texto: 'Criação do Clube de Mulheres, atual Cooperativa das Mulheres da Vila das Peças' },
+  { ano: '1998', texto: 'Criação do Registro Imobiliário Patrimonial (RIP)' },
+  { ano: '2000', texto: 'Construção das casas grandes de veraneio' },
+  { ano: '2003', texto: 'Início das atividades do Colégio Estadual do Campo Ilha das Peças' },
+  { ano: '2007', texto: 'Abertura de Polo da Uninter, com cursos de graduação em EAD e chegada de internet na Vila das Peças' },
+  { ano: '2023', texto: 'Criação da Comissão da Comunidade de Vila das Peças' }
 ];
 
-/* ---------------------- FUNÇÕES AUXILIARES ---------------------- */
+
+/* ====================== FUNÇÕES AUXILIARES ====================== */
 
 const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// IDs de exemplo (ex.: VIDEO_ID_01) mostram um aviso em vez de um player quebrado
+const isPlaceholderId = (id) => !id || /^(VIDEO|EPISODE|PODCAST)_ID/i.test(id);
 
 function youtubeEmbed(id, titulo = 'Vídeo') {
-  return `<div class="video-box"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${titulo}"
+  if (isPlaceholderId(id)) {
+    return `<div class="video-box media-placeholder"><span>Troque <code>${esc(id || 'VIDEO_ID')}</code> pelo ID do vídeo no js/main.js</span></div>`;
+  }
+  return `<div class="video-box"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(titulo)}"
     loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
 }
 
 function spotifyEmbed(id, titulo = 'Episódio') {
-  return `<iframe class="w-full rounded-2xl" style="border:0" height="152" loading="lazy" title="${titulo}"
-    src="https://open.spotify.com/embed/episode/${id}?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
+  if (isPlaceholderId(id)) {
+    return `<div class="media-placeholder h-[152px] rounded-2xl"><span>Troque <code>${esc(id || 'EPISODE_ID')}</code> pelo ID do episódio no js/main.js</span></div>`;
+  }
+  return `<iframe class="block w-full rounded-2xl" style="border:0" height="152" loading="lazy" title="${esc(titulo)}"
+    src="https://open.spotify.com/embed/episode/${id}?utm_source=generator"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
 }
 
-/* ---------------------- MENU / CABEÇALHO ---------------------- */
+
+/* ====================== MENU / CABEÇALHO ====================== */
 
 const header = $('#header');
 const menuBtn = $('#menuBtn');
 const mobileMenu = $('#mobileMenu');
+const headerAlwaysSolid = header && header.classList.contains('is-solid');
 
-if (header && !header.classList.contains('is-solid')) {
-  const onScrollHeader = () => header.classList.toggle('is-solid', window.scrollY > 60);
+if (header && !headerAlwaysSolid) {
+  const onScrollHeader = () => header.classList.toggle('is-solid', window.scrollY > 60 || !mobileMenu.classList.contains('hidden'));
   window.addEventListener('scroll', onScrollHeader, { passive: true });
   onScrollHeader();
 }
 
 if (menuBtn && mobileMenu) {
-  menuBtn.addEventListener('click', () => {
-    const open = mobileMenu.classList.toggle('hidden') === false;
+  const setMenu = (open) => {
+    mobileMenu.classList.toggle('hidden', !open);
     menuBtn.setAttribute('aria-expanded', String(open));
-    header.classList.add('is-solid');
-  });
-  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    mobileMenu.classList.add('hidden');
-    menuBtn.setAttribute('aria-expanded', 'false');
-  }));
+    menuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    if (!headerAlwaysSolid) header.classList.toggle('is-solid', open || window.scrollY > 60);
+  };
+  menuBtn.addEventListener('click', () => setMenu(mobileMenu.classList.contains('hidden')));
+  $$('a', mobileMenu).forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) setMenu(false); });
 }
 
-/* ---------------------- LINHA DO TEMPO ---------------------- */
+// Destaca no menu a seção visível (apenas na página inicial)
+const spyLinks = $$('.nav-link[href^="#"]');
+if (spyLinks.length && 'IntersectionObserver' in window) {
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      spyLinks.forEach(a => a.classList.toggle('is-current', a.getAttribute('href') === '#' + entry.target.id));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  spyLinks.forEach(a => { const s = $(a.getAttribute('href')); if (s) spy.observe(s); });
+}
+
+
+/* ====================== LINHA DO TEMPO ====================== */
 
 const track = $('#timelineTrack');
 const panel = $('#timelinePanel');
 
 if (track && panel) {
-  const showTimeline = (i) => {
-    track.querySelectorAll('.tl-item').forEach((el, idx) => el.classList.toggle('active', idx === i));
-    const t = TIMELINE[i];
-    panel.innerHTML = `<p class="text-sm font-bold uppercase tracking-widest text-amber-dark">${t.ano}</p>
-      <h3 class="mt-1 text-xl font-bold text-forest">${t.titulo}</h3>
-      <p class="mt-2 leading-relaxed text-ink/80">${t.texto}</p>`;
+  let current = 0;
+
+  const showTimeline = (i, scroll = true) => {
+    current = Math.max(0, Math.min(TIMELINE.length - 1, i));
+    $$('.tl-item', track).forEach((el, idx) => {
+      const on = idx === current;
+      el.classList.toggle('active', on);
+      el.setAttribute('aria-selected', String(on));
+      el.tabIndex = on ? 0 : -1;
+    });
+    const t = TIMELINE[current];
+    panel.classList.remove('is-in');
+    void panel.offsetWidth; // reinicia a animação do painel
+    panel.innerHTML = `<p class="text-sm font-bold uppercase tracking-widest text-amber-dark">${esc(t.ano)}</p>
+      <p class="mt-2 text-lg font-semibold leading-snug text-forest">${esc(t.texto)}</p>
+      <p class="mt-3 text-xs text-ink/50">${current + 1} / ${TIMELINE.length}</p>`;
+    panel.classList.add('is-in');
+    if (scroll) {
+      const el = track.children[current];
+      track.scrollTo({ left: el.offsetLeft - track.clientWidth / 2 + el.offsetWidth / 2, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
   };
 
   TIMELINE.forEach((t, i) => {
     const el = document.createElement('button');
     el.type = 'button';
     el.className = 'tl-item';
-    el.innerHTML = `<span class="tl-dot"></span><span class="tl-year">${t.ano}</span><span class="tl-title">${t.titulo}</span>`;
-    el.addEventListener('click', () => {
-      showTimeline(i);
-      el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    el.setAttribute('role', 'tab');
+    el.setAttribute('aria-label', `${t.ano}: ${t.texto}`);
+    el.innerHTML = `<span class="tl-dot" aria-hidden="true"></span><span class="tl-year">${esc(t.ano)}</span><span class="tl-title">${esc(t.texto)}</span>`;
+    el.addEventListener('click', () => showTimeline(i));
+    el.addEventListener('mouseenter', () => { if (window.matchMedia('(hover: hover)').matches) showTimeline(i, false); });
+    el.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); showTimeline(current + 1); track.children[current].focus(); }
+      if (e.key === 'ArrowLeft')  { e.preventDefault(); showTimeline(current - 1); track.children[current].focus(); }
     });
-    el.addEventListener('mouseenter', () => showTimeline(i));
     track.appendChild(el);
   });
-  showTimeline(0);
+  showTimeline(0, false);
 
-  $('#tlPrev')?.addEventListener('click', () => track.scrollBy({ left: -320, behavior: 'smooth' }));
-  $('#tlNext')?.addEventListener('click', () => track.scrollBy({ left: 320, behavior: 'smooth' }));
+  $('#tlPrev')?.addEventListener('click', () => showTimeline(current - 1));
+  $('#tlNext')?.addEventListener('click', () => showTimeline(current + 1));
 }
 
-/* ---------------------- CARROSSEL ---------------------- */
+
+/* ====================== CARROSSEL ====================== */
 
 const carousel = $('#carousel');
 if (carousel) {
+  const dots = $('#carDots');
   CAROUSEL_SLIDES.forEach((slide, idx) => {
     carousel.insertAdjacentHTML('beforeend', `
-      <figure class="car-slide flex flex-col">
-        <div class="overflow-hidden">
-          <img src="${slide.src}" alt="${slide.legenda}" class="aspect-[4/3] w-full object-cover" loading="${idx < 3 ? 'eager' : 'lazy'}" />
-        </div>
-        <figcaption class="p-4 text-xs sm:text-sm leading-relaxed text-ink/85">${slide.legenda}</figcaption>
+      <figure class="car-slide" aria-roledescription="slide" aria-label="${idx + 1} de ${CAROUSEL_SLIDES.length}">
+        <button type="button" class="lb-trigger block w-full overflow-hidden" data-src="${slide.src}" data-cap="${esc(slide.legenda)}" data-group="carrossel" aria-label="Ampliar foto ${idx + 1}">
+          <img src="${slide.src}" alt="${esc(slide.legenda)}" class="aspect-[4/3] w-full object-cover" loading="${idx < 3 ? 'eager' : 'lazy'}" />
+        </button>
+        <figcaption class="p-4 text-xs leading-relaxed text-ink/85 sm:text-sm">${esc(slide.legenda)}</figcaption>
       </figure>`);
+    if (dots) {
+      const d = document.createElement('button');
+      d.type = 'button';
+      d.className = 'car-dot';
+      d.setAttribute('aria-label', `Ir para a foto ${idx + 1}`);
+      d.addEventListener('click', () => goTo(idx));
+      dots.appendChild(d);
+    }
   });
 
-  const slideStep = () => (carousel.firstElementChild?.getBoundingClientRect().width || 300) + 20;
-  const nextSlide = () => {
-    const end = carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 8;
-    end ? carousel.scrollTo({ left: 0, behavior: 'smooth' }) : carousel.scrollBy({ left: slideStep(), behavior: 'smooth' });
+  const slides = () => Array.from(carousel.children);
+  const step = () => (slides()[0]?.getBoundingClientRect().width || 300) + 20;
+  const behavior = reduceMotion ? 'auto' : 'smooth';
+  const goTo = (i) => carousel.scrollTo({ left: slides()[i].offsetLeft - carousel.offsetLeft, behavior });
+  const atEnd = () => carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 8;
+  const next = () => atEnd() ? carousel.scrollTo({ left: 0, behavior }) : carousel.scrollBy({ left: step(), behavior });
+  const prev = () => carousel.scrollLeft <= 8 ? carousel.scrollTo({ left: carousel.scrollWidth, behavior }) : carousel.scrollBy({ left: -step(), behavior });
+
+  $('#carNext')?.addEventListener('click', next);
+  $('#carPrev')?.addEventListener('click', prev);
+
+  // Indicador (bolinhas) acompanha a rolagem
+  const updateDots = () => {
+    if (!dots) return;
+    const i = Math.round(carousel.scrollLeft / step());
+    Array.from(dots.children).forEach((d, idx) => d.classList.toggle('active', idx === Math.min(i, CAROUSEL_SLIDES.length - 1)));
   };
-  $('#carNext')?.addEventListener('click', nextSlide);
-  $('#carPrev')?.addEventListener('click', () => carousel.scrollBy({ left: -slideStep(), behavior: 'smooth' }));
+  carousel.addEventListener('scroll', () => requestAnimationFrame(updateDots), { passive: true });
+  updateDots();
 
-  let carTimer = setInterval(nextSlide, 4500);
-  carousel.addEventListener('mouseenter', () => clearInterval(carTimer));
-  carousel.addEventListener('mouseleave', () => { carTimer = setInterval(nextSlide, 4500); });
+  // Autoplay: pausa no hover/toque/foco e volta ao início no fim
+  let timer = null;
+  const play = () => { if (!reduceMotion && !timer) timer = setInterval(next, 4500); };
+  const pause = () => { clearInterval(timer); timer = null; };
+  const wrap = carousel.parentElement;
+  wrap.addEventListener('mouseenter', pause);
+  wrap.addEventListener('mouseleave', play);
+  wrap.addEventListener('focusin', pause);
+  wrap.addEventListener('focusout', play);
+  carousel.addEventListener('touchstart', pause, { passive: true });
+  carousel.addEventListener('touchend', () => setTimeout(play, 3000), { passive: true });
+  // Só roda quando o carrossel está visível na tela
+  new IntersectionObserver(([e]) => e.isIntersecting ? play() : pause(), { threshold: 0.3 }).observe(carousel);
 }
 
-/* ---------------------- VÍDEO DE DESTAQUE + MORADORES + PODCAST ---------------------- */
 
-const ytDestaqueEl = $('#ytDestaque');
-if (ytDestaqueEl) {
-  ytDestaqueEl.innerHTML = youtubeEmbed(YT_DESTAQUE, 'Entrevista com professor e historiador Zé Muniz');
-}
+/* ====================== MORADORES + PODCAST ====================== */
 
 const moradoresList = $('#moradoresList');
 if (moradoresList) {
-  MORADORES.forEach((m, i) => {
+  MORADORES.forEach((m) => {
     moradoresList.insertAdjacentHTML('beforeend', `
-      <article class="reveal-left flex flex-col items-center gap-8 rounded-2xl bg-sand/60 p-6 shadow-sm md:flex-row">
-        <div class="w-full md:w-1/2">
+      <article class="reveal-left grid items-center gap-6 md:grid-cols-2 md:gap-10">
+        <div>
           ${youtubeEmbed(m.yt, m.titulo)}
-          <div class="mt-2 flex items-center justify-between text-xs text-ink/70">
-            <span>Entrevista ${i + 1}</span>
-            <a href="${m.url}" target="_blank" rel="noopener noreferrer" class="font-semibold text-forest hover:underline">Watch on YouTube</a>
-          </div>
         </div>
-        <div class="w-full space-y-4 text-left sm:text-justify leading-relaxed text-ink/85 md:w-1/2">
-          <h3 class="text-base font-bold uppercase tracking-wide text-forest">${m.titulo}</h3>
-          <p>${m.texto}</p>
+        <div class="space-y-3">
+          <h3 class="text-sm font-bold uppercase tracking-wide text-forest">${esc(m.titulo)}</h3>
+          <p class="text-left leading-relaxed text-ink/85 sm:text-justify hyphens-auto">${esc(m.texto)}</p>
+          <a href="https://youtu.be/${m.yt}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-amber-dark hover:underline">Assistir no YouTube ↗</a>
         </div>
       </article>`);
   });
@@ -319,65 +333,70 @@ const podcastList = $('#podcastList');
 if (podcastList) {
   PODCASTS.forEach((p, i) => {
     podcastList.insertAdjacentHTML('beforeend', `
-      <article class="reveal rounded-2xl bg-white/10 p-6 ring-1 ring-white/15">
+      <article class="reveal rounded-2xl bg-white/5 p-5 ring-1 ring-white/15 sm:p-6">
         <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
           <span class="text-xs font-bold uppercase tracking-widest text-amber">Episódio ${i + 1}</span>
-          <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="text-xs text-white/80 hover:text-amber hover:underline">Abrir no Spotify →</a>
+          <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="text-xs text-white/80 hover:text-amber hover:underline">Abrir no Spotify ↗</a>
         </div>
-        <h3 class="mb-4 text-lg font-bold text-white">${p.titulo}</h3>
         ${spotifyEmbed(p.spotify, p.titulo)}
-        <p class="mt-4 text-sm leading-relaxed text-white/90">${p.texto}</p>
+        <p class="mt-4 text-center text-sm leading-relaxed text-white/90">${esc(p.texto)}</p>
       </article>`);
   });
 }
 
-/* ---------------------- GALERIA (SOMENTE FOTOS SEM LEGENDAS) + LIGHTBOX ---------------------- */
+
+/* ====================== GALERIA (SOMENTE FOTOS) ====================== */
+
+const galCard = (src, idx) => `
+  <div class="gal-card reveal">
+    <button type="button" class="lb-trigger block w-full" data-src="${src}" data-group="galeria" aria-label="Ampliar foto ${idx + 1}">
+      <img src="${src}" alt="Fotografia da Vila das Peças" loading="lazy" />
+    </button>
+  </div>`;
 
 const galeriaPreview = $('#galeriaPreview');
-if (galeriaPreview) {
-  GALERIA_FOTOS.slice(0, 9).forEach((src, idx) => {
-    galeriaPreview.insertAdjacentHTML('beforeend', `
-      <div class="gal-card reveal">
-        <button type="button" data-src="${src}" data-idx="${idx}" aria-label="Ampliar foto ${idx + 1}">
-          <img src="${src}" alt="Fotografia da Vila das Peças" loading="lazy" />
-        </button>
-      </div>`);
-  });
-}
+if (galeriaPreview) GALERIA_FOTOS.slice(0, GALERIA_PREVIA_QTD).forEach((src, i) => galeriaPreview.insertAdjacentHTML('beforeend', galCard(src, i)));
 
-const grid = $('#galeriaGrid');
-if (grid) {
-  GALERIA_FOTOS.forEach((src, idx) => {
-    grid.insertAdjacentHTML('beforeend', `
-      <div class="gal-card reveal">
-        <button type="button" data-src="${src}" data-idx="${idx}" aria-label="Ampliar foto ${idx + 1}">
-          <img src="${src}" alt="Fotografia da Vila das Peças" loading="lazy" />
-        </button>
-      </div>`);
-  });
-}
+const galeriaGrid = $('#galeriaGrid');
+if (galeriaGrid) GALERIA_FOTOS.forEach((src, i) => galeriaGrid.insertAdjacentHTML('beforeend', galCard(src, i)));
+
+
+/* ====================== LIGHTBOX ====================== */
+// Qualquer botão com class="lb-trigger" e data-src abre a foto ampliada.
+// Botões com o mesmo data-group navegam entre si (setas ‹ › e teclado).
 
 const lb = $('#lightbox');
+const lbImg = $('#lbImg');
+const lbCap = $('#lbCap');
 const lbPrev = $('#lbPrev');
 const lbNext = $('#lbNext');
-let currentLbIndex = null;
+let lbItems = [];
+let lbIndex = 0;
+let lbReturnFocus = null;
 
-const openLb = (src, cap = '', idx = null) => {
+const renderLb = () => {
+  const btn = lbItems[lbIndex];
+  const cap = btn.dataset.cap || '';
+  lbImg.src = btn.dataset.src;
+  lbImg.alt = btn.querySelector('img')?.alt || '';
+  lbCap.textContent = cap;
+  lbCap.classList.toggle('hidden', !cap);
+  const multi = lbItems.length > 1;
+  lbPrev.classList.toggle('hidden', !multi);
+  lbNext.classList.toggle('hidden', !multi);
+};
+
+const openLb = (btn) => {
   if (!lb) return;
-  $('#lbImg').src = src;
-  const lbCap = $('#lbCap');
-  if (lbCap) {
-    lbCap.textContent = cap;
-    lbCap.classList.toggle('hidden', !cap);
-  }
-  currentLbIndex = idx;
-  const hasGalleryNav = idx !== null;
-  if (lbPrev) lbPrev.classList.toggle('hidden', !hasGalleryNav);
-  if (lbNext) lbNext.classList.toggle('hidden', !hasGalleryNav);
-
+  const group = btn.dataset.group;
+  lbItems = group ? $$(`.lb-trigger[data-group="${group}"]`) : [btn];
+  lbIndex = Math.max(0, lbItems.indexOf(btn));
+  lbReturnFocus = btn;
+  renderLb();
   lb.classList.remove('hidden');
   lb.classList.add('flex');
   document.body.style.overflow = 'hidden';
+  $('#lbClose').focus();
 };
 
 const closeLb = () => {
@@ -385,79 +404,83 @@ const closeLb = () => {
   lb.classList.add('hidden');
   lb.classList.remove('flex');
   document.body.style.overflow = '';
-  currentLbIndex = null;
+  lbImg.src = '';
+  lbReturnFocus?.focus();
 };
 
 const stepLb = (dir) => {
-  if (currentLbIndex === null) return;
-  currentLbIndex = (currentLbIndex + dir + GALERIA_FOTOS.length) % GALERIA_FOTOS.length;
-  $('#lbImg').src = GALERIA_FOTOS[currentLbIndex];
+  if (lbItems.length < 2) return;
+  lbIndex = (lbIndex + dir + lbItems.length) % lbItems.length;
+  renderLb();
 };
 
 document.addEventListener('click', e => {
-  const btn = e.target.closest('button[data-src]');
-  if (btn) {
-    const idx = btn.dataset.idx !== undefined ? Number(btn.dataset.idx) : null;
-    openLb(btn.dataset.src, btn.dataset.cap || '', idx);
-  }
+  const btn = e.target.closest('.lb-trigger[data-src]');
+  if (btn) openLb(btn);
 });
-
 $('#lbClose')?.addEventListener('click', closeLb);
 lbPrev?.addEventListener('click', () => stepLb(-1));
 lbNext?.addEventListener('click', () => stepLb(1));
-lb?.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+lb?.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'FIGURE') closeLb(); });
 document.addEventListener('keydown', e => {
   if (!lb || lb.classList.contains('hidden')) return;
   if (e.key === 'Escape') closeLb();
   if (e.key === 'ArrowLeft') stepLb(-1);
   if (e.key === 'ArrowRight') stepLb(1);
+  if (e.key === 'Tab') { // mantém o foco dentro do lightbox
+    const f = [$('#lbClose'), lbPrev, lbNext].filter(b => !b.classList.contains('hidden'));
+    const i = f.indexOf(document.activeElement);
+    e.preventDefault();
+    f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+  }
 });
 
-/* ---------------------- ANIMAÇÕES DE ENTRADA (scroll) ---------------------- */
+// Deslizar com o dedo no lightbox (celular)
+if (lb) {
+  let x0 = null;
+  lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) stepLb(dx < 0 ? 1 : -1);
+    x0 = null;
+  }, { passive: true });
+}
 
-const io = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('is-visible');
-      io.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal, .reveal-left').forEach(el => io.observe(el));
 
-/* ---------------------- TEXTO "ESCRITA JORNALÍSTICA" ---------------------- */
+/* ====================== NÚMEROS QUE CONTAM ====================== */
 
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.querySelectorAll('[data-typewriter]').forEach(el => {
-  const full = el.textContent.trim().replace(/\s+/g, ' ');
-  el.setAttribute('aria-label', full);
-  if (reduceMotion) { el.textContent = full; return; }
-  el.textContent = '';
-  const typeIO = new IntersectionObserver(([entry]) => {
+$$('[data-count]').forEach(el => {
+  const target = Number(el.dataset.count);
+  if (reduceMotion) return;
+  el.textContent = '0';
+  const io = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
-    typeIO.disconnect();
-    el.classList.add('typing');
-    let i = 0;
-    const timer = setInterval(() => {
-      el.textContent = full.slice(0, ++i);
-      if (i >= full.length) { clearInterval(timer); el.classList.remove('typing'); }
-    }, 14);
-  }, { threshold: 0.35 });
-  typeIO.observe(el);
+    io.disconnect();
+    const t0 = performance.now(), dur = 1400;
+    const tick = (now) => {
+      const p = Math.min(1, (now - t0) / dur);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, { threshold: 0.6 });
+  io.observe(el);
 });
 
-/* ---------------------- VÍDEO CENTRALIZA AO ROLAR ---------------------- */
 
-const pv = $('.parallax-video');
-if (pv) {
-  let ticking = false;
-  const updateParallax = () => {
-    const r = pv.getBoundingClientRect();
-    const vh = window.innerHeight;
-    const p = Math.min(1, Math.max(0, 1 - (r.top + r.height / 2 - vh / 2) / vh));
-    pv.style.transform = reduceMotion ? 'none' : `translateY(${(1 - p) * 40}px) scale(${0.92 + p * 0.08})`;
-    ticking = false;
-  };
-  window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(updateParallax); ticking = true; } }, { passive: true });
-  updateParallax();
+/* ====================== ANIMAÇÕES DE ENTRADA ====================== */
+
+if ('IntersectionObserver' in window && !reduceMotion) {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  $$('.reveal, .reveal-left').forEach(el => io.observe(el));
+} else {
+  $$('.reveal, .reveal-left').forEach(el => el.classList.add('is-visible'));
 }

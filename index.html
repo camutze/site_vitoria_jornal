@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Ilha sem Estado? — A vida, os desafios e as transformações da comunidade da Vila das Peças</title>
-  <meta name="description" content="A vida, os desafios e as transformações da comunidade da Vila das Peças, Guaraqueçaba (PR)." />
+  <meta name="description" content="Reportagem sobre a vida, os desafios e as transformações da comunidade da Vila das Peças, na Ilha das Peças, Guaraqueçaba, litoral do Paraná." />
+  <link rel="icon" type="image/png" href="./src/favicon.png" />
 
-  <!-- Fonte moderna (Google Fonts) -->
+  <!-- Fontes (Google Fonts): Montserrat para o texto, Lora para as aspas das citações -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;1,600&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -22,11 +23,11 @@
             serif: ['Lora', 'Georgia', 'serif']
           },
           colors: {
-            forest: '#14400F',   // verde-floresta (faixas e destaques)
-            moss:   '#6B7A2F',   // verde-oliva (linha do tempo)
-            amber:  { DEFAULT: '#E8A94B', dark: '#C98A2E' }, // âmbar (detalhes)
-            sand:   '#F6F1E7',   // fundo areia
-            ink:    '#1D2A1C'    // texto principal
+            forest: '#14400F',                         // verde-floresta (faixas, títulos)
+            moss:   '#6B7A2F',                         // verde-oliva (linha do tempo)
+            amber:  { DEFAULT: '#E8A94B', dark: '#A8691A' }, // âmbar (destaques)
+            sand:   '#F6F1E7',                         // fundo areia
+            ink:    '#1D2A1C'                          // texto principal
           }
         }
       }
@@ -35,8 +36,9 @@
 
   <link rel="stylesheet" href="./css/style.css" />
 </head>
-
 <body class="font-sans text-ink bg-white antialiased overflow-x-hidden">
+
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
 
   <!-- ===================== CABEÇALHO / MENU ===================== -->
   <header id="header" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
@@ -44,693 +46,445 @@
       <a href="#topo" class="text-sm font-bold tracking-[0.25em] text-white">ILHA SEM ESTADO?</a>
 
       <!-- Menu desktop (hover destaca só a palavra) -->
-      <ul class="hidden items-center gap-8 text-sm font-medium uppercase tracking-wider text-white md:flex">
-        <li><a class="nav-link" href="#moradores">Moradores</a></li>
-        <li><a class="nav-link" href="./galeria.html">Fotografias</a></li>
-        <li><a class="nav-link" href="#podcast">Podcast</a></li>
-        <li><a class="nav-link" href="#mapas">Mapas e Documentos</a></li>
-        <li><a class="nav-link" href="#diario">Diário de Bordo</a></li>
+      <ul class="hidden items-center gap-7 text-[13px] font-medium uppercase tracking-wider text-white lg:flex">
+          <li><a class="nav-link" href="#moradores">Moradores</a></li>
+          <li><a class="nav-link" href="./galeria.html">Galeria</a></li>
+          <li><a class="nav-link" href="#podcast">Podcast</a></li>
+          <li><a class="nav-link" href="#mapas">Mapas e Documentos</a></li>
+          <li><a class="nav-link" href="#diario">Diário de Bordo</a></li>
       </ul>
 
       <!-- Botão menu mobile -->
-      <button id="menuBtn" class="rounded-lg p-2 text-white md:hidden" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
-        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <button id="menuBtn" type="button" class="rounded-lg p-2 text-white lg:hidden" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </nav>
 
     <!-- Menu mobile -->
-    <div id="mobileMenu" class="hidden bg-forest/95 backdrop-blur md:hidden">
+    <div id="mobileMenu" class="hidden bg-forest/95 backdrop-blur lg:hidden">
       <ul class="flex flex-col gap-1 px-5 pb-5 text-sm font-medium uppercase tracking-wider text-white">
-        <li><a class="block rounded-lg px-3 py-3 hover:bg-white/10" href="#moradores">Moradores</a></li>
-        <li><a class="block rounded-lg px-3 py-3 hover:bg-white/10" href="./galeria.html">Fotografias</a></li>
-        <li><a class="block rounded-lg px-3 py-3 hover:bg-white/10" href="#podcast">Podcast</a></li>
-        <li><a class="block rounded-lg px-3 py-3 hover:bg-white/10" href="#mapas">Mapas e Documentos</a></li>
-        <li><a class="block rounded-lg px-3 py-3 hover:bg-white/10" href="#diario">Diário de Bordo</a></li>
+          <li><a class="block rounded-lg px-3 py-3 hover:bg-white/10" href="#moradores">Moradores</a></li>
+          <li><a class="block rounded-lg px-3 py-3 hover:bg-white/10" href="./galeria.html">Galeria</a></li>
+          <li><a class="block rounded-lg px-3 py-3 hover:bg-white/10" href="#podcast">Podcast</a></li>
+          <li><a class="block rounded-lg px-3 py-3 hover:bg-white/10" href="#mapas">Mapas e Documentos</a></li>
+          <li><a class="block rounded-lg px-3 py-3 hover:bg-white/10" href="#diario">Diário de Bordo</a></li>
       </ul>
     </div>
   </header>
 
-  <main>
-
-    <!-- ===================== HERO ===================== -->
+  <main id="conteudo">
+    <!-- ===================== CAPA (vídeo) ===================== -->
     <section id="topo" class="relative flex min-h-[100svh] items-center justify-center overflow-hidden">
-      <video class="absolute inset-0 h-full w-full object-cover" autoplay muted loop playsinline poster="./src/maps/mata_e_agua.jpg" aria-hidden="true">
+      <video class="absolute inset-0 h-full w-full object-cover" autoplay muted loop playsinline preload="metadata" poster="./src/maps/mata_e_agua.jpg" aria-hidden="true">
         <source src="./src/videos/video_ilha.mp4" type="video/mp4" />
       </video>
-      <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/30 to-forest/85"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/25 to-forest/80"></div>
 
       <div class="relative z-10 px-6 text-center text-white">
         <h1 class="reveal text-4xl font-light tracking-[0.12em] sm:text-6xl lg:text-7xl">
           ILHA <span class="highlight-sem font-extrabold" tabindex="0">SEM</span> ESTADO?
         </h1>
-        <p class="reveal mx-auto mt-6 max-w-2xl text-xs font-medium uppercase leading-relaxed tracking-[0.35em] text-white/95 sm:text-sm" style="transition-delay:.15s">
+        <p class="reveal mx-auto mt-6 max-w-2xl text-[11px] font-medium uppercase leading-relaxed tracking-[0.35em] text-white/95 sm:text-sm" style="transition-delay:.15s">
           A vida, os desafios e as transformações da comunidade da Vila das Peças
         </p>
-        <a href="#litoral" class="btn-primary reveal mt-10 inline-block" style="transition-delay:.3s">Conhecer a história</a>
       </div>
 
-      <a href="#litoral" class="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/80" aria-label="Rolar para baixo">
-        <svg class="h-7 w-7 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      <p class="absolute bottom-5 right-5 z-10 text-right text-[11px] leading-tight text-white/85 sm:text-xs">
+        Autoria das imagens:<br /><span class="font-semibold">Vinicius Araujo</span>
+      </p>
+
+      <a href="#reportagem" class="absolute bottom-6 left-1/2 z-10 -translate-x-1/2 text-white/80 hover:text-amber" aria-label="Rolar para a reportagem">
+        <svg class="h-7 w-7 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
       </a>
     </section>
 
-    <!-- ===================== O LITORAL (introdução) ===================== -->
-    <section id="litoral" class="mx-auto max-w-5xl px-5 py-20 sm:py-28">
-      <div class="reveal mx-auto max-w-3xl space-y-5 text-left sm:text-justify leading-relaxed text-ink/90">
-        <p>
-          O litoral do Paraná, que é o menor dentre os estados costeiros do país, tem uma extensão territorial de cerca de
-          98 km a 105 km de extensão. É composto por sete municípios e destaca-se por sua rica natureza, abrigando mais
-          de 120 praias, 50 ilhas e importantes áreas portuárias, como a de Paranaguá, uma das maiores do Brasil.
-          (SECRETARIA ESTADUAL DO TURISMO, 2025). O clima do litoral paranaense é predominantemente subtropical
-          úmido, sem um período seco definido, com verões quentes e geadas menos frequentes, as chuvas se tornam ainda
-          mais abundantes e as temperaturas no verão não chegam a ser tão altas. As temperaturas médias anuais
-          situam-se entre 19°C e 21°C, enquanto a precipitação média anual ultrapassa 2.000 mm, com maior concentração
-          de chuvas nos meses de verão. A influência do Oceano Atlântico e da Serra do Mar contribui para a elevada
-          umidade e para a regular distribuição das chuvas ao longo do ano. (Vanhoni; Mendonça, 2008).
-        </p>
-        <p>
-          Essa dinâmica atmosférica é controlada pela interação de sistemas tropicais e polares, além da forte influência do
-          oceano e do próprio relevo da região (Vanhoni; Mendonça, 2008). Mas, atualmente há alterações promovidas pelas
-          mudanças climáticas em curso, e por fenômenos cíclicos como o El Niño e La Niña, que também se intensificam.
-        </p>
+    <!-- ===================== REPORTAGEM — abertura ===================== -->
+    <article id="reportagem" class="mx-auto max-w-3xl px-5 pt-20 sm:pt-28">
+      <header class="reveal text-center">
+        <h2 class="text-2xl font-bold leading-snug text-forest sm:text-4xl">Limites entre a preservação ecológica e a qualidade de vida na Ilha das Peças</h2>
+        <p class="mt-6 text-base font-semibold leading-relaxed text-ink sm:text-lg">Na Vila das Peças, na ilha do mesmo nome, no litoral do Paraná, moradores enfrentam dificuldades para permanecer e bem viver em um território marcado pelos esforços na conservação ambiental, pelo avanço do turismo e pela sanha da especulação imobiliária</p>
+      </header>
+
+      <div class="reveal mt-12 space-y-5">
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">"Minha casa era de madeira natural. Eles (um casal de turistas) disseram que estavam apaixonados por ela e prometeram deixá-la em pé. Pouco tempo depois, acabou tudo. Esta casa aqui foi construída em dois meses”, conta E., 65 anos, moradora caiçara de uma comunidade onde não há ruas nomeadas e nem Código de Endereçamento Postal (CEP).</p>
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">A conversa acontece em frente ao terreno onde ficava sua antiga residência. Estamos diante do portão de entrada de um sobrado moderno, equipado com sistema de ar-condicionado. Ela me conta que, entre as antigas paredes de madeira da casa demolida, estava parte de sua história: foi ali que criou a filha que, depois da proposta de compra feita pelo casal de turistas, deixou a comunidade. E. permaneceu na Vila das Peças, mas precisou mudar para outro terreno e construir uma nova casa. O dinheiro recebido pela venda não foi suficiente para concluir a obra, e ela precisou fazer um empréstimo. Já a nova residência, erguida no local da antiga casa de E, após uma promessa não cumprida, hoje é alugada temporariamente para veranistas por meio da plataforma Airbnb.</p>
       </div>
 
-      <!-- Cards de números -->
-      <div class="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <div class="stat-card reveal"><span class="stat-num">98–105</span><span class="stat-label">km de extensão</span></div>
-        <div class="stat-card reveal" style="transition-delay:.08s"><span class="stat-num">7</span><span class="stat-label">municípios</span></div>
-        <div class="stat-card reveal" style="transition-delay:.16s"><span class="stat-num">120+</span><span class="stat-label">praias</span></div>
-        <div class="stat-card reveal" style="transition-delay:.24s"><span class="stat-num">50</span><span class="stat-label">ilhas</span></div>
+      <h3 class="sub-title reveal mt-14">Maior que uma aldeia, menor que uma cidade: cheia de problemas</h3>
+      <div class="reveal mt-6 space-y-5">
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">A Ilha das Peças integra uma região reconhecida pela riqueza de ecossistemas naturais e pela importância da conservação ambiental, supervisionada pelo Instituto Chico Mendes de Conservação da Biodiversidade (ICMBio), órgão ambiental federal. Mas, por trás dos vídeos virais que exibem o belo cenário insular que atrai os turistas, existem os moradores locais que formam a comunidade da Vila das Peças, e que, há gerações constrói sua história entre o mar, os manguezais e a floresta. Sua permanência no território, no entanto, é ameaçada, entre outros fatores, por conflitos fundiários. Os moradores enfrentam também desafios, como as restrições às suas atividades tradicionais como a pesca, o crescimento irregular do turismo, a especulação imobiliária e as mudanças ambientais, inclusive as climáticas.</p>
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">Maior que uma aldeia e menor que uma cidade, assim pode ser descrita uma vila, um pequeno aglomerado de casas que reúne, além das residências dos moradores, serviços e estabelecimentos comerciais. A cerca de 120 quilômetros de Curitiba, no litoral do Paraná, a Vila das Peças é uma comunidade aonde a água chega por encanamentos que atravessam manguezais até alcançar as residências. Quando a tubulação se rompe ou o volume de água diminui durante o verão, os moradores recorrem à chuva e aos poços semiartesianos, conhecidos como ponteiras. A dificuldade de abastecimento é apenas uma das questões que atravessam o cotidiano local. Para além da falta de água, faltam números percentuais, políticas públicas e informações sobre quem vive ali.</p>
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">A Ilha das Peças viveu uma experiência que guarda semelhança com a da Ilha de Marajó, no Pará, no extremo norte do país — a introdução da criação de búfalos em seu território. Nas décadas de 1970 e 1980, a empresa Agropastoril Litorânea Paraná introduziu cerca de 500 animais na região, com o objetivo de desmatar áreas e expandir seus negócios. O processo intensificou os conflitos com os moradores nativos. A disputa pelo território fortaleceu a mobilização comunitária em defesa da área e se somou às discussões sobre a proteção ambiental da região, que culminou com a criação do Parque Nacional do Superagui, em 1989. A empresa deixou a região pouco tempo depois.</p>
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">Grande parte da Ilha das Peças está dentro dos limites do Parque Nacional do Superagui, criado para proteger os ecossistemas da região. A Vila das Peças, onde vive a comunidade local, está fora dos limites do parque e integra as Área de Proteção Ambiental Estadual (APA) de Guaraqueçaba.</p>
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">A ocupação humana na região é anterior à criação dessas unidades de conservação (UCs) e à chegada dos colonizadores europeus. Segundo relatório do Laboratório de Geoprocessamento e Estudos Ambientais (Lageamb), da Universidade Federal do Paraná (UFPR), há registros de presença humana associados aos povos sambaquianos entre 3 mil e 7 mil anos atrás. Já a colonização europeia do município de Guaraqueçaba, ao qual a Ilha das Peças pertence, é situada no ano de 1545.</p>
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">O próprio nome da ilha guarda diferentes explicações. Uma das hipóteses relaciona a denominação ao período do tráfico de pessoas escravizadas. Segundo essa narrativa, embarcações clandestinas utilizariam ilhas próximas à entrada da baía como pontos de desembarque de escravizados ou esconderijo para evitar a fiscalização no porto de Paranaguá. Na época, pessoas submetidas à escravidão eram comercializadas sob a denominação de “peças”, expressão que as reduzia à condição de mercadoria. Outra versão associa o nome à presença de peças de artilharia, como canhões e equipamentos militares, que teriam sido armazenados na região e poderiam estar ligados à defesa do litoral. Há ainda uma narrativa popular segundo a qual piratas escondiam na ilha objetos e mercadorias saqueados de embarcações.</p>
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">Não existem dados públicos que indiquem quantas pessoas moram em cada uma das 57 ilhas do litoral paranaense A população é contabilizada de forma agregada ao município de Guaraqueçaba, que registrou cerca de 7,4 mil habitantes no Censo do IBGE de 2022. Na Vila das Peças, o levantamento do Lageamb de 2024 identificou 224 casas principais e estimou cerca de 604 habitantes. É uma das maiores e mais diversas comunidades do território insular paranaense.</p>
       </div>
-    </section>
+    </article>
+
+    <!-- Cards de números (dados corretos da página de anotações) -->
+    <div class="mx-auto mt-16 grid max-w-5xl grid-cols-2 gap-4 px-5 lg:grid-cols-4">
+      <div class="stat-card reveal"><span class="stat-num" data-count="604">604</span><span class="stat-label">Habitantes</span></div>
+      <div class="stat-card reveal" style="transition-delay:.08s"><span class="stat-num">1989</span><span class="stat-label">O Parque Nacional do Superagui foi criado</span></div>
+      <div class="stat-card reveal" style="transition-delay:.16s"><span class="stat-num" data-count="224">224</span><span class="stat-label">Moradias</span></div>
+      <div class="stat-card reveal" style="transition-delay:.24s"><span class="stat-num" data-count="57">57</span><span class="stat-label">Ilhas</span></div>
+    </div>
 
     <!-- ===================== O SURGIMENTO — LINHA DO TEMPO ===================== -->
-    <section id="surgimento" class="bg-sand py-20 sm:py-28">
+    <section id="surgimento" class="mt-20 bg-sand py-20 sm:mt-28 sm:py-24">
       <div class="mx-auto max-w-6xl px-5">
         <header class="reveal text-center">
-          <h2 class="text-3xl font-light uppercase tracking-wide sm:text-5xl">O Surgimento</h2>
-          <p class="mt-3 text-lg text-ink/70">Linha do tempo histórica da região das ilhas</p>
-          <p class="mt-2 text-xs font-semibold uppercase tracking-widest text-amber-dark">Clique nos pontos para explorar</p>
+          <h2 class="text-3xl font-light uppercase tracking-wide sm:text-5xl">O SURGIMENTO</h2>
+          <p class="mt-3 text-lg text-ink/75">linha do tempo histórica da região das ilhas</p>
         </header>
 
-        <!-- Linha do tempo interativa (gerada pelo js/main.js) -->
-        <div class="reveal relative mt-14">
-          <button id="tlPrev" type="button" class="tl-arrow left-0" aria-label="Anterior">‹</button>
-          <button id="tlNext" type="button" class="tl-arrow right-0" aria-label="Próximo">›</button>
-          <div id="timelineTrack" class="no-scrollbar relative flex snap-x gap-0 overflow-x-auto px-10 pb-4"></div>
+        <!-- Linha do tempo interativa (gerada pelo js/main.js a partir de TIMELINE) -->
+        <div class="reveal relative mt-12">
+          <button id="tlPrev" type="button" class="tl-arrow left-0" aria-label="Ponto anterior da linha do tempo">‹</button>
+          <button id="tlNext" type="button" class="tl-arrow right-0" aria-label="Próximo ponto da linha do tempo">›</button>
+          <div id="timelineTrack" class="no-scrollbar relative mx-12 flex overflow-x-auto scroll-smooth pb-4" role="tablist" aria-label="Linha do tempo"></div>
         </div>
 
         <!-- Painel de detalhe do ponto selecionado -->
-        <div id="timelinePanel" class="mx-auto mt-8 max-w-2xl rounded-2xl bg-white p-6 text-center shadow-md" aria-live="polite"></div>
-
-        <!-- Texto: Guaraqueçaba / Superagui -->
-        <div class="mt-20 grid gap-8 lg:grid-cols-2">
-          <article class="reveal card">
-            <h3 class="card-title">Parque Nacional de Superagui</h3>
-            <p class="text-left sm:text-justify leading-relaxed text-ink/85">
-              Nesse litoral, as comunidades da Ilha das Peças e da Ilha de Superagui estão localizadas no município de
-              Guaraqueçaba. O município situa-se a 169 quilômetros de Curitiba e nele se localiza o Parque Nacional de
-              Superagui, na ilha do mesmo nome e em parte da Ilha das Peças. A área de proteção ambiental foi criada em 1989
-              com o objetivo de preservar ecossistemas da Mata Atlântica e modos de vida tradicionais. A unidade de
-              conservação possui uma área de 33.928,00 hectares, conforme dados do Instituto Chico Mendes de Conservação
-              da Biodiversidade - ICMBio (2024), órgão federal responsável pelo território protegido. A região é historicamente
-              ocupada por populações caiçaras, formadas pela miscigenação entre povos indígenas, europeus e africanos, que
-              desenvolveram formas de subsistência diretamente ligadas ao território, especialmente à pesca artesanal e ao uso
-              dos recursos naturais.
-            </p>
-          </article>
-
-          <article class="reveal card" style="transition-delay:.1s">
-            <h3 class="card-title">Guaraqueçaba e os territórios não urbanos</h3>
-            <p class="text-left sm:text-justify leading-relaxed text-ink/85">
-              Guaraqueçaba possui uma área de 201.135,70 hectares e, conta com aproximadamente 7.430 habitantes. Desse
-              total, 4.686 correspondem à população não urbana e 2.744 à população urbana, conforme o Censo de 2010. (IBGE,
-              2010). As comunidades das ilhas do litoral do Paraná, como a Ilha das Peças e de Superagui, enquadram-se como
-              não urbanas, tanto por sua localização fora dos perímetros urbanos quanto por características como o isolamento
-              geográfico, o acesso majoritariamente realizado por vias marítimas, a baixa densidade populacional e a limitada
-              presença de equipamentos e serviços públicos. Além disso, essas localidades apresentam dinâmicas sociais e
-              econômicas fortemente vinculadas a práticas tradicionais, como a pesca artesanal e o uso direto dos recursos
-              naturais, o que as distanciam ainda mais dos padrões urbanos convencionais, reforçando sua classificação
-              enquanto territórios não urbanos (IBGE 2010).
-            </p>
-          </article>
-        </div>
+        <div id="timelinePanel" class="tl-panel mx-auto mt-8 max-w-2xl rounded-2xl bg-white p-6 text-center shadow-md" aria-live="polite"></div>
       </div>
     </section>
 
-    <!-- ===================== CONHEÇA A COMUNIDADE E A SUA CULTURA — CARROSSEL ===================== -->
-    <section id="comunidade" class="py-20 sm:py-28">
-      <div class="mx-auto max-w-7xl px-5">
-        <h2 class="reveal text-center text-2xl font-light uppercase tracking-wide sm:text-4xl">Conheça a comunidade e a sua cultura</h2>
-        <p class="reveal mt-3 text-center text-ink/70">Slides de fotos da ilha</p>
+    <!-- ===================== CONTINUAÇÃO (página 4) ===================== -->
+    <section class="mx-auto max-w-3xl px-5 py-20 sm:py-24">
+      <div class="reveal space-y-5">
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">Nesse território, o projeto Território Caiçara (2024, página 90) do laboratório da UFPR identificou 877 casas ou terrenos principais, sendo 734 pertencentes a moradores nativos e 143 a veranistas; mapeou 56 instituições ou espaços de uso coletivo, com 51 deles em funcionamento, como escolas, postos de saúde, associações de moradores e de mulheres, igrejas, cemitérios e espaços comunitários. De acordo com o relatório as comunidades do território insular paranaense foram divididas em quatro grupos, conforme o número de casas principais: “Até 10 casas, Ilha dos Pinheiros, Laranjeiras, Rio dos Patos, Abacateiro, Saco do Morro e Vila Rita; até 35, Canudal, Ararapira, Vila Fátima, Varadouro, Barbado, Sibui e Guapicum; até 68, Barra do Ararapira, Tibicanga e Bertioga; e, com mais de 200 casas, Vila das Peças e Barra do Superagui, consideradas as maiores e mais diversas comunidades do território."</p>
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">Ainda assim, a realidade dessas ilhas aparece pouco nas estatísticas e na cobertura da imprensa regional e/ou estadual. Enquanto ações de limpeza e preservação do litoral paranaense em destinos mais conhecidos, como a Ilha do Mel, costumam ganhar visibilidade midiática, as necessidades cotidianas de comunidades menores permanecem menos presentes no debate público.</p>
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">A energia elétrica chegou em Peças no ano de 1994. A internet e o ensino superior à distância vieram em 2007. Antes disso, a comunidade já havia conquistado a oficialização da escola municipal, em 1982, e a instalação de aparelhos telefônicos, em 1985. Hoje, a infraestrutura pública conta com duas escolas que utilizam o mesmo prédio, um posto de saúde básico e um depósito de lixo para armazenamento temporário dos resíduos sólidos recolhidos na vila.</p>
+      </div>
+      <p class="callout reveal mt-12">Em 2026, Guaraqueçaba ainda enfrenta desafios no acesso à água e esgoto, apesar de avanços em tratamento. Os dados mostram que o acesso a saneamento básico ainda é um desafio: 4.926 moradores não têm água potável regularmente, representando 65,6% da população, e 4.937 pessoas não possuem coleta de esgoto, equivalente a 65,8% dos habitantes (Sinisa, 2026).</p>
+      <div class="reveal mt-12">
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">A vila conta com Associação de Moradores, Cooperativa das Mulheres, Comissão Comunidade Tradicional Vila das Peças e espaços religiosos ligados à Igreja Católica e à Congregação Cristã no Brasil. São formas de organização que ajudam a articular demandas, preservar vínculos e reivindicar melhores condições de vida.</p>
+      </div>
+    </section>
 
-        <!-- Carrossel suave com legendas e autoria (gerado pelo js/main.js a partir de ./src/carrossel/) -->
+    <!-- ===================== CONHEÇA A COMUNIDADE E A SUA CULTURA (página 5) ===================== -->
+    <section id="comunidade" class="bg-sand/60 py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-5">
+        <h2 class="reveal text-center text-2xl font-light uppercase tracking-wide sm:text-4xl">CONHEÇA A COMUNIDADE E A SUA CULTURA</h2>
+        <p class="reveal mt-3 text-center text-ink/70">slides de fotos da ilha</p>
+
+        <!-- Carrossel (gerado pelo js/main.js a partir de CAROUSEL_SLIDES) -->
         <div class="reveal relative mt-10">
-          <div id="carousel" class="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-2"></div>
+          <div id="carousel" class="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-2" aria-roledescription="carrossel" aria-label="Fotos da comunidade"></div>
           <button id="carPrev" type="button" class="car-arrow left-2" aria-label="Foto anterior">‹</button>
           <button id="carNext" type="button" class="car-arrow right-2" aria-label="Próxima foto">›</button>
         </div>
-
-        <!-- Textos da Página 2 do PDF -->
-        <div class="reveal mx-auto mt-14 max-w-3xl space-y-5 text-left sm:text-justify leading-relaxed text-ink/85">
-          <p>
-            O litoral do Paraná, que é o menor dentre os estados costeiros do país, tem uma extensão territorial de cerca de
-            98 km a 105 km de extensão. É composto por sete municípios e destaca-se por sua rica natureza, abrigando mais
-            de 120 praias, 50 ilhas e importantes áreas portuárias, como a de Paranaguá, uma das maiores do Brasil.
-            (SECRETARIA ESTADUAL DO TURISMO, 2025). O clima do litoral paranaense é predominantemente subtropical
-            úmido, sem um período seco definido, com verões quentes e geadas menos frequentes, as chuvas se tornam ainda
-            mais abundantes e as temperaturas no verão não chegam a ser tão altas. As temperaturas médias anuais
-            situam-se entre 19°C e 21°C, enquanto a precipitação média anual ultrapassa 2.000 mm, com maior concentração
-            de chuvas nos meses de verão. A influência do Oceano Atlântico e da Serra do Mar contribui para a elevada
-            umidade e para a regular distribuição das chuvas ao longo do ano. (Vanhoni; Mendonça, 2008).
-          </p>
-          <p>
-            Essa dinâmica atmosférica é controlada pela interação de sistemas tropicais e polares, além da forte influência do
-            oceano e do próprio relevo da região (Vanhoni; Mendonça, 2008). Mas, atualmente há alterações promovidas pelas
-            mudanças climáticas em curso, e por fenômenos cíclicos como o El Niño e La Niña, que também se intensificam.
-          </p>
-        </div>
-
-       
-
-        <div class="reveal mx-auto max-w-3xl space-y-5 text-left sm:text-justify leading-relaxed text-ink/85">
-          <p>
-            Nesse litoral, as comunidades da Ilha das Peças e da Ilha de Superagui estão localizadas no município de
-            Guaraqueçaba. O município situa-se a 169 quilômetros de Curitiba e nele se localiza o Parque Nacional de
-            Superagui, na ilha do mesmo nome e em parte da Ilha das Peças. A área de proteção ambiental foi criada em 1989
-            com o objetivo de preservar ecossistemas da Mata Atlântica e modos de vida tradicionais. A unidade de
-            conservação possui uma área de 33.928,00 hectares, conforme dados do Instituto Chico Mendes de Conservação
-            da Biodiversidade - ICMBio (2024), órgão federal responsável pelo território protegido. A região é historicamente
-            ocupada por populações caiçaras, formadas pela miscigenação entre povos indígenas, europeus e africanos, que
-            desenvolveram formas de subsistência diretamente ligadas ao território, especialmente à pesca artesanal e ao uso
-            dos recursos naturais.
-          </p>
-          <p>
-            Guaraqueçaba possui uma área de 201.135,70 hectares e, conta com aproximadamente 7.430 habitantes. Desse
-            total, 4.686 correspondem à população não urbana e 2.744 à população urbana, conforme o Censo de 2010. (IBGE,
-            2010). As comunidades das ilhas do litoral do Paraná, como a Ilha das Peças e de Superagui, enquadram-se como
-            não urbanas, tanto por sua localização fora dos perímetros urbanos quanto por características como o isolamento
-            geográfico, o acesso majoritariamente realizado por vias marítimas, a baixa densidade populacional e a limitada
-            presença de equipamentos e serviços públicos. Além disso, essas localidades apresentam dinâmicas sociais e
-            econômicas fortemente vinculadas a práticas tradicionais, como a pesca artesanal e o uso direto dos recursos
-            naturais, o que as distanciam ainda mais dos padrões urbanos convencionais, reforçando sua classificação
-            enquanto territórios não urbanos (IBGE 2010).
-          </p>
-        </div>
+        <div id="carDots" class="mt-6 flex flex-wrap justify-center gap-2"></div>
       </div>
     </section>
 
-    <!-- ===================== VÍDEO YT_01 + TEXTO "JORNALÍSTICO" (PÁGINA 3) ===================== -->
-    <section id="entrevista-destaque" class="bg-forest py-16 text-white sm:py-24">
-      <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-2">
-        <!-- Texto à esquerda surgindo como escrita jornalística -->
-        <p class="leading-relaxed text-white/95" data-typewriter>
-          O litoral do Paraná, que é o menor dentre os estados costeiros do país, tem uma extensão
-          territorial de cerca de 98 km a 105 km de extensão. É composto por sete municípios e destaca-se
-          por sua rica natureza, abrigando mais de 120 praias, 50 ilhas e importantes áreas
-          portuárias, como a de Paranaguá, uma das maiores do Brasil. (SECRETARIA ESTADUAL DO
-          TURISMO, 2025). O clima do litoral paranaense é predominantemente subtropical úmido,
+    <article class="mx-auto max-w-3xl px-5 py-20 sm:py-24">
+      <h3 class="sub-title reveal ">Biodiversidade e monitoramento ambiental</h3>
+      <div class="reveal mt-6 space-y-5">
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">Situada em um ambiente estuarino de grande diversidade biológica, botos-cinza, tartarugas marinhas, raias, tubarões, aves e diferentes espécies de peixes compõem a fauna da região. Essa riqueza de espécies faz do litoral paranaense um espaço importante para a pesquisa científica e para a conservação dos ecossistemas costeiros. Camila Domit, pesquisadora e professora universitária, que coordena trabalhos de ecologia e conservação no litoral, acompanha a região desde 2002. Sua atuação envolve o monitoramento da biodiversidade marinha e o estudo das relações entre presença humana, atividades econômicas e conservação ambiental.</p>
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">Para a pesquisadora, os botos são importantes indicadores das condições dos ecossistemas. Por ocuparem uma posição relevante na cadeia alimentar e manter contato constante com o ambiente, esses animais podem ajudar a identificar alterações ecológicas. No entanto, afirma não ser isso o suficiente para atestar a qualidade da água ou descartar a presença de contaminantes. Uma avaliação ambiental exige monitoramento contínuo e análise de diferentes indicadores.</p>
+      </div>
+      <blockquote class="quote-block reveal mt-12"><p><span class="q-mark q-open" aria-hidden="true">”</span>Como é que a gente dá voz para os animais em uma mesa de discussão, como é que a gente consegue dialogar com as pessoas para construir essa empatia entre os modos de vida tradicionais e os modos de vida da própria fauna?<span class="q-mark q-close" aria-hidden="true">"</span>.<span class="quote-cite">Camila Domit, pesquisadora da UFPR.</span></p></blockquote>
+
+      <h3 class="sub-title reveal mt-16">Moradores e qualidade de vida, relação a melhorar</h3>
+      <div class="reveal mt-6 space-y-5">
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">A preservação da biodiversidade não se resume à proteção dos animais e dos ambientes naturais. Para quem vive na ilha, a relação com o território também passa pelo acesso à água, pela pesca, pela saúde e pelas condições de moradia. É nesse ponto que a conservação encontra um dos problemas mais urgentes da comunidade. A Portaria nº 2.914/2011, do Ministério da Saúde, estabelece regras para o controle e a vigilância da qualidade da água destinada ao consumo humano. Entre as exigências estão procedimentos de desinfecção e monitoramento da água distribuída coletivamente.</p>
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">Segundo a médica Mariana Balduzzi, moradora da Vila, que atendeu comunidades das ilhas de Guaraqueçaba até o início de 2026, a água do rio Puruquara que abastece a Vila das Peças não recebe tratamento e não passa por análises periódicas. A situação também foi relatada por outros moradores entrevistados. As fontes de abastecimento não contam com monitoramento regular dos órgãos ambientais, da Companhia de Saneamento do Paraná (Sanepar) ou da prefeitura municipal — informações confirmadas por telefone pelo setor de análise da água da Sanepar e por funcionário de epidemiologia da prefeitura municipal. A proximidade entre poços e fossas rudimentares aumenta o risco de contaminação da população por coliformes fecais e bactérias como a Escherichia coli.</p>
+      </div>
+
+      <!-- página 6 -->
+      <div class="reveal mt-5 space-y-5">
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">O que em um centro urbano continental pode ser resolvido em pouco tempo depende, na ilha, das condições do clima, da disponibilidade de embarcações e do custo da travessia. A Unidade Básica de Saúde (UBS) local não possui médico disponível. Em 2025, a prefeitura deixou de integrar o Consórcio Intermunicipal de Saúde do Litoral do Paraná, responsável pela gestão de serviços de saúde na região litorânea, com destaque para a administração do Samu Litoral que cobria os municípios. Apenas um médico terceirizado passou a atender mais de 15 comunidades. Em casos urgentes, os moradores precisam atravessar de barco até o hospital municipal da cidade portuária de Paranaguá, em uma viagem de aproximadamente uma hora. Para atendimentos de rotina, o destino é o hospital da cidade de Guaraqueçaba.</p>
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">Ao longo do ano, especialmente nos períodos de maior movimento, o turismo oferece oportunidades de trabalho em pousadas, restaurantes, passeios de barco e serviços de manutenção. Moradores atuam como diaristas, caseiros e jardineiros, enquanto algumas famílias conciliam essas atividades com a pesca. Segundo o levantamento do Lageamb de 2024, em 11 das 18 comunidades pesquisadas, mais da metade dos moradores com ocupação declarada identifica a pesca como profissão. A Vila das Peças está entre as sete comunidades em que essa participação é menor. O relatório relaciona esse cenário à presença expressiva de turistas e nativo-turistas: na Vila, foram identificadas 115 pessoas nessas categorias, o maior número entre as comunidades analisadas.</p>
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">A visita de pessoas de fora gera procura por terrenos e imóveis para veraneio, pressionando a permanência dos moradores. Casas tradicionais passam a dividir espaço com construções maiores e modernas, muitas delas utilizadas apenas em fins de semana e temporadas ou alugadas por plataformas digitais.</p>
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">Em setembro de 2023, <a href="https://g1.globo.com/pr/parana/noticia/2023/09/11/justica-apura-irregularidades-em-construcoes-de-casas-de-luxo-em-area-de-preservacao-na-ilha-das-pecas-no-parana.ghtml" target="_blank" rel="noopener noreferrer" class="text-link">duas reportagens publicadas pelo portal G1 Paraná</a>, nos dias 11 e 12, abordaram a construção de casas de luxo na Ilha das Peças, em Guaraqueçaba, alvo de investigações dos ministérios públicos estadual e federal. Os imóveis, pertencentes a pessoas de fora da comunidade, eram suspeitos de ocupar áreas ambientalmente protegidas. Segundo as investigações, a ilha vinha sofrendo pressão imobiliária de pessoas de alto poder aquisitivo interessadas em ocupar o território.</p>
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">Dois imóveis foram alvo de ações judiciais. Um deles, construído em alvenaria e com um deck voltado para a baía, teve a ampliação questionada pelo Instituto Brasileiro do Meio Ambiente e dos Recursos Naturais Renováveis (Ibama) por danos à vegetação de restinga e à área de preservação permanente de um rio. A Justiça Federal determinou que a casa não fosse utilizada e que as estruturas instaladas na areia fossem retiradas. No outro caso, uma residência de madeira avançou sobre uma área de restinga e uma mureta construída na propriedade dificultava a passagem dos moradores pela praia. A Justiça também proibiu o uso do imóvel enquanto o processo tramitava.</p>
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">Além dos impactos ambientais, as construções afetavam a circulação dos moradores pela orla e o acesso a espaços tradicionalmente utilizados no cotidiano. Na reportagem de 11 de setembro de 2023, o presidente da Associação de Moradores, Luis Fernando Oliveira, afirmou que as estruturas prejudicavam até mesmo o trabalho dos pescadores, que precisavam atravessar a praia com suas embarcações para realizar a manutenção. Pesquisadores também alertaram para a importância da vegetação costeira na proteção contra a erosão e na manutenção dos ecossistemas marinhos.</p>
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">Reportagem publicada em 12 de setembro de 2023 destacou a divergência entre os órgãos públicos sobre quem deveria autorizar e fiscalizar as construções. Enquanto o Instituto Água e Terra ( IAT) atribuía a responsabilidade a órgãos federais, o ICMBio afirmava que a ilha não integrava unidades de conservação sob sua gestão. O Ministério Público, por sua vez, apontava que a Ilha das Peças fazia parte da APA Estadual de Guaraqueçaba, criada por decreto em 1992, e cobrava a atuação do órgão estadual.</p>
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">O caso teve um novo desdobramento em setembro de 2026, quando o Ministério Público Federal (MPF) anunciou determinou a demolição de um imóvel de veraneio na ilha, por extrapolar a autorização de construção, inicialmente de 92,10 metros quadrados em um único pavimento, para 510 metros quadrados. As obras avançaram sobre áreas de preservação permanente, atingindo a margem de um curso d’água e a faixa de praia, além de comprometerem a regeneração da vegetação nativa. O responsável deverá demolir a construção principal, o deck, a escada de acesso à baía, o quiosque, os muros e as demais estruturas além de apresentar, em prazo estipulado, um Plano de Recuperação de Área Degradada, promover o plantio de espécies nativas e pagar R$ 40 mil por danos morais coletivos.</p>
+      </div>
+
+      <!-- página 7 -->
+      <div class="reveal mt-5 space-y-5">
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">Das 224 casas principais identificadas na vila, 93 pertencem a veranistas, o equivalente a 42%, de acordo com o estudo de caracterização fundiária e cadastral dos habitantes de 18 comunidades tradicionais de pescadores e pescadoras artesanais caiçara, localizadas na região do Parque Nacional do Superagui realizado pelo Lageamb (2024). <a href="https://terradedireitos.org.br/biblioteca/publicacoes/cadernos/51/protocolo-de-consulta-da-comunidade-tradicional-caicara-da-vila-das-pecas-pr/24223" target="_blank" rel="noopener noreferrer" class="text-link">O Protocolo de Consulta</a> realizado pela organização brasileira de direitos humanos Terra de Direitos juntos a comunidade de Vila das Peças, aponta que, as primeiras casas de veraneio surgiram em 1980, enquanto as grandes residências começaram a aparecer a partir dos anos 2000. Os proprietários vêm principalmente das cidades de Curitiba, capital do estado, Paranaguá e Matinhos, municípios litorâneos próximos.</p>
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">De acordo com relatos reunidos pelos pesquisadores do Lageamb, muitos utilizam a vila como destino de praia e ponto de atracação. Embora essas propriedades gerem renda pontual para diaristas, caseiros e jardineiros, também podem intensificar a especulação imobiliária e ampliar as desigualdades entre quem mora na ilha durante todo o ano e quem a frequenta apenas nas férias. Casas alugadas construídas por grupos de maior poder aquisitivo contam com reservatórios e sistemas próprios de abastecimento, enquanto parte dos moradores tradicionais depende de soluções improvisadas e tem menos recursos para investir em melhorias.</p>
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">O relatório do estudo de caracterização fundiária e cadastral do Lageamb registra ainda a presença de excursões vindas de Paranaguá, Matinhos e Cananéia, esta última cidade situada no litoral de São Paulo, algumas com mais de 50 jet-skis. Segundo o documento, essas embarcações já estiveram envolvidas em acidentes, danos a equipamentos de pesca e colisões com botos. Atualmente empresas colocaram a Vila como um roteiro extra para turistas que visitam a Ilha do Mel, levando os grupos de viajantes para almoços e passeios na comunidade. Parte dos visitantes permanece pouco tempo na vila, utilizando a estrutura local para ir ao banheiro ou comprar bebidas.</p>
+      </div>
+    </article>
+
+    <!-- foto_60 com legenda -->
+    <figure class="reveal mx-auto max-w-5xl px-5">
+      <button type="button" class="lb-trigger block w-full overflow-hidden rounded-2xl shadow-lg" data-src="./src/galeria/foto_60.jpg" data-cap="Barcos e motos aquáticas em frente um restaurante local voltado para atender turistas. Autoria: Vitória Smarci" data-group="reportagem" aria-label="Ampliar foto">
+        <img src="./src/galeria/foto_60.jpg" alt="Barcos e motos aquáticas em frente a um restaurante local" loading="lazy" class="aspect-[16/9] w-full object-cover transition-transform duration-700 hover:scale-[1.03]" />
+      </button>
+      <figcaption class="photo-cap">Barcos e motos aquáticas em frente um restaurante local voltado para atender turistas. Autoria: Vitória Smarci</figcaption>
+    </figure>
+
+    <!-- ===================== ACESSO À TERRA (página 8) ===================== -->
+    <article class="mx-auto max-w-3xl px-5 py-20 sm:py-24">
+      <h3 class="sub-title reveal ">Acesso à terra e alterações na alimentação</h3>
+      <div class="reveal mt-6 space-y-5">
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">Ao longo de sua história, a Vila das Peças enfrentou disputas pela permanência de moradores no território, mudanças nos modos de vida e restrições às atividades tradicionais. Essas transformações também chegaram à alimentação. Durante gerações, as famílias cultivaram mandioca, feijão, milho e abóbora, criaram animais e tiraram do mar parte importante de seu sustento. Com as limitações impostas às práticas tradicionais, muitas passaram a depender de alimentos comprados e de produtos industrializados.</p>
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">Nas mercearias locais, os alimentos ultraprocessados ocupam cada vez mais espaço. Com as proibições da caça e limitação da pesca determinados por órgãos ambientais e outras entidades reguladoras da atividade, os moradores passaram a depender mais de produtos comprados do que produzidos em seu território, muitos deles de preparo rápido. A mandioca, antes presente na alimentação a cotidiana, foi substituída pelo macarrão; o peixe, pelo frango e pelos embutidos. Sem o cultivo regular de frutas, verduras e legumes, refrigerantes e outros produtos industrializados se tornaram mais frequentes nas prateleiras.</p>
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">No relatório do Lageamb de 2024, consta as principais restrições apontadas pelos pescadores em decorrência da criação de Unidades de Conservação, especialmente as de Proteção Integral. Estão a proibição da agricultura itinerante e a limitação do corte de madeira. A interrupção dos roçados comprometeu a alternância entre agricultura e pesca, além de práticas tradicionais como os mutirões, a produção de farinha de mandioca, o uso das casas de farinha e as festas de fandango caiçara. Já as restrições ao corte de madeira limitaram o acesso à matéria-prima utilizada na construção de casas, canoas, ferramentas agrícolas, petrechos de pesca e peças de artesanato.</p>
+      </div>
+      <blockquote class="quote-block reveal mt-12"><p><span class="q-mark q-open" aria-hidden="true">"</span>Como efeitos da sobreposição das UCs sobre os territórios tradicionais, os modos de vida destas comunidades passaram a ser afetados diretamente pelas normativas restritivas, em maior ou menor medida, implicando em mudanças socioculturais significativas, como a proibição de uso de recursos naturais florestais, práticas agroextrativistas e técnicas de pesca.<span class="q-mark q-close" aria-hidden="true">"</span><span class="quote-cite">Trecho do relatório Território Caiçara: harmonizando direitos nas comunidades tradicionais das ilhas das Peças e do Superagui</span></p></blockquote>
+      <div class="reveal mt-12">
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">A perda da autonomia alimentar que antes vinha da combinação entre cultivo, criação de animais e pesca dá lugar a uma dependência maior de produtos externos, cujos preços e disponibilidade escapam ao controle dos moradores. Assim, as restrições que incidem sobre as práticas tradicionais repercutem também na segurança alimentar, com repercussões na saúde e bem-estar, e na continuidade de hábitos construídos ao longo de gerações.</p>
+      </div>
+      <blockquote class="quote-block reveal mt-12"><p><span class="q-mark q-open" aria-hidden="true">"</span>As restrições impostas pelas legislações ambientais com relação à roça, à caça e a algumas práticas de pesca ocasionaram um importante processo de insegurança alimentar nas populações tradicionais da região. Potencializou, também, o processo de desterritorialização e abandono gradativo de práticas produtivas e culturais como os mutirões e o fandango<span class="q-mark q-close" aria-hidden="true">"</span><span class="quote-cite">Trecho do relatório Território Caiçara: harmonizando direitos nas comunidades tradicionais das ilhas das Peças e do Superagui</span></p></blockquote>
+
+      <!-- página 9 -->
+      <div class="reveal mt-12 space-y-5">
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 "><a href="https://open.spotify.com/episode/38OxvOvzkfJmrCMCE2qAVZ?si=9PU_1YzWS9quL9fBRrKNoQ" target="_blank" rel="noopener noreferrer" class="text-link">Em entrevista, Jaqueline Pereira de Andrade</a>, advogada e coordenadora do programa Cerrado, da organização de direitos humanos Terra de Direitos, aborda os conflitos entre a legislação ambiental, os direitos territoriais e os modos de vida das comunidades tradicionais caiçaras do litoral do Paraná.</p>
+        <p class="text-center sm:text-left">
+          <a href="https://open.spotify.com/episode/38OxvOvzkfJmrCMCE2qAVZ?si=9PU_1YzWS9quL9fBRrKNoQ" target="_blank" rel="noopener noreferrer" class="btn-spotify">
+            <svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm4.6 14.4a.62.62 0 01-.86.2c-2.35-1.43-5.3-1.76-8.79-.96a.62.62 0 11-.28-1.21c3.81-.87 7.08-.5 9.72 1.11.3.18.39.56.21.86zm1.22-2.73a.78.78 0 01-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 11-.45-1.49c3.63-1.1 8.15-.57 11.24 1.33.36.22.48.7.25 1.07zm.1-2.84C14.7 8.9 9.38 8.73 6.3 9.66a.94.94 0 11-.54-1.8c3.53-1.07 9.4-.86 13.1 1.34a.94.94 0 01-.95 1.62z"/></svg>
+            Ouvir a entrevista no Spotify
+          </a>
         </p>
-
-        <!-- Vídeo que se centraliza ao rolar na faixa verde -->
-        <div>
-          <div id="ytDestaque" class="parallax-video"></div>
-          <div class="mt-3 flex items-center justify-between text-xs text-white/80">
-            <span class="font-semibold">Entrevista com professor e historiador Zé Muniz</span>
-            <a href="https://youtu.be/AKAWWUSCmUQ" target="_blank" rel="noopener noreferrer" class="text-amber underline hover:text-white">Watch on YouTube</a>
-          </div>
-        </div>
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">Jaqueline reforça que as restrições impostas pelas unidades de conservação transformaram a alimentação das comunidades caiçaras. Essa mudança, além de reduzir a autonomia alimentar das famílias, afeta a cultura alimentar transmitida entre gerações e favorece o consumo de produtos industrializados e ultraprocessados, muitas vezes mais baratos e acessíveis. Para a advogada e ativista, a perda do direito de produzir o próprio alimento é também uma perda de autonomia e de vínculo com o território.</p>
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 "><a href="https://terradedireitos.org.br/biblioteca/publicacoes/cadernos/51/protocolo-de-consulta-da-comunidade-tradicional-caicara-da-vila-das-pecas-pr/24223" target="_blank" rel="noopener noreferrer" class="text-link">O Protocolo de Consulta é um documento elaborado pelos próprios moradores</a> da ilha das Peças, para estabelecer como a comunidade deve ser ouvida, informada e participar das decisões do poder público e de empreendimentos privados que possam afetar seu território, seus direitos e seu modo de vida. Funciona como um instrumento de organização política e de defesa dos direitos territoriais e culturais da população caiçara. O protocolo tem como fundamento a Convenção nº 169 da Organização Internacional do Trabalho (OIT), promulgada no Brasil em 2004 e atualmente consolidada pelo Decreto nº 10.088/2019.</p>
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">A convenção determina que os governos devem consultar os povos indígenas e as comunidades tradicionais sempre que medidas legislativas ou administrativas possam afetá-los diretamente. registra que os moradores consideram que os órgãos fiscalizadores não reconhecem seus conhecimentos tradicionais sobre o manejo do mar. Segundo o documento, as restrições à pesca artesanal são justificadas pela proteção da vida marinha, mas acabam atingindo práticas que fazem parte da história e da subsistência da comunidade. O texto também aponta situações de racismo ambiental e relata que o medo da criminalização contribui para que jovens deixem a vila e busquem oportunidades nas cidades. e relata que o medo da criminalização contribui para que jovens deixem a vila e busquem oportunidades nas cidades.</p>
       </div>
+      <blockquote class="quote-block reveal mt-12"><p><span class="q-mark q-open" aria-hidden="true">"</span>Os órgãos fiscalizadores deixam de reconhecer nosso conhecimento tradicional, sobretudo sobre o manejo do mar, em tentativas de restringir a pesca artesanal, inclusive argumentando que nossa prática ameaça o boto. Os agentes dos órgãos públicos também agem com racismo ambiental contra os nativos/as da comunidade por serem caiçaras. Diante das ameaças de criminalização, aumenta o medo da população, e novas gerações migram da comunidade para as cidades, a fim de não serem submetidas aos mesmos processos que seus pais.<span class="q-mark q-close" aria-hidden="true">"</span><span class="quote-cite">Trecho retirado do Protocolo de consulta da Comunidade Tradicional Caiçara da Vila das Peças elaborado em 2025.</span></p></blockquote>
+    </article>
+
+    <!-- ===================== ALTERAÇÕES CLIMÁTICAS (páginas 10 e 11) ===================== -->
+    <section class="bg-forest py-20 text-white sm:py-24">
+      <article class="mx-auto max-w-3xl px-5">
+        <h3 class="sub-title sub-title--light reveal">Alterações climáticas e riscos socioambientais</h3>
+        <div class="reveal mt-6 space-y-5 on-dark">
+          <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">Às pressões imobiliárias, do turismo, da falta de infraestrutura básica e de determinações legais sobre o território soma-se à ameaça das mudanças climáticas. Relatórios do Painel Intergovernamental sobre Mudanças Climáticas (IPCC), de 2022, e do Instituto Mater Natura, de 2024, apontam para a elevação do nível do mar nas próximas décadas. Na Ilha das Peças, onde o relevo é predominantemente plano e há áreas próximas ao nível do mar, esse cenário aumenta a preocupação com o futuro das áreas habitadas. Os alagamentos já fazem parte da rotina dos moradores, especialmente nos períodos de chuva.</p>
+          <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">As mudanças no clima também se manifestam em ondas de calor, quedas acentuadas de temperatura e episódios de ciclones subtropicais. Para uma comunidade cujo deslocamento depende das embarcações e que dispõe de infraestrutura limitada, eventos extremos representam riscos adicionais. A falta de monitoramento das condições do mar dificulta o planejamento e deixa os pescadores mais expostos às mudanças que afetam sua atividade cotidiana. Sem informações suficientes sobre os riscos e sem uma estrutura adequada para responder a emergências, a comunidade enfrenta dificuldades para se preparar e se adaptar.</p>
+          <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">O relatório “Estudos de elevação do nível do mar e quantificação de estoques de carbono azul”, realizado pelo Mater Natura – Instituto de Estudos Ambientais, integra a série Mudança climática: projeções e recomendações para o Litoral do Paraná e apresenta um diagnóstico dos riscos climáticos na região, apontando áreas que necessitam de medidas prioritárias de adaptação. A Ilha das Peças insere-se na classe de Alta Vulnerabilidade Costeira, categoria que engloba 60.542 hectares, correspondentes a 19,2% de toda a área costeira avaliada no estado. A Vila das Peças integra o grupo das 12 comunidades do litoral paranaense — todas situadas em Guaraqueçaba — classificadas com a maior urgência de intervenção para reduzir danos decorrentes de ressacas, inundações e tempestades costeiras. Em Guaraqueçaba, os 341 hectares de manguezais identificados com grau de vulnerabilidade "Muito Alto" estão concentrados especificamente no norte da Ilha.</p>
+          <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">O diagnóstico detalhado revela que a região está fortemente exposta a pressões oceânicas e climáticas. Na escala de risco de 1 a 5, a ilha atinge a nota máxima, grau 5 de Risco Muito Alto, em dois fatores críticos: a elevação do nível do mar e a influência das marés. Entre os fatores analisados estão a erosão da linha de costa, a baixa declividade do terreno, a geomorfologia, a variação relativa do nível do mar, a amplitude das marés e a altura das ondas. A ilha recebeu pontuação máxima de risco para erosão costeira e baixa declividade, além de classificações de risco alto para geomorfologia, elevação do nível do mar e altura das ondas.</p>
+          <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">Outro ponto de atenção está nos ecossistemas de manguezais e brejos salinos. Segundo o estudo, aproximadamente 20% dessas áreas no litoral paranaense demandam ações urgentes para fortalecer sua capacidade de enfrentar as mudanças climáticas. Em Guaraqueçaba, os 341 hectares de manguezais classificados com vulnerabilidade muito alta estão concentrados no norte da Ilha das Peças. Para enfrentar esses riscos, o relatório recomenda medidas de adaptação baseadas nos próprios ecossistemas, como o controle de espécies invasoras, a criação de Unidades de Conservação de Proteção Integral para contemplar áreas sem proteção formal e a recuperação da dinâmica natural dos ambientes estuarinos, por meio da desobstrução de canais que permitem a circulação das marés e o transporte de sedimentos.</p>
+          <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">A dimensão social também aparece no diagnóstico. Das 82 comunidades mapeadas no litoral do Paraná, 44 foram classificadas com prioridades muito alta, alta ou média para receber ações de adaptação climática. A Vila das Peças está entre as comunidades classificadas com prioridade muito alta, ao lado de outras localidades costeiras de Guaraqueçaba. A classificação considera a necessidade de atenção diante dos riscos climáticos e reforça a importância de incluir as populações que vivem nessas áreas no planejamento de medidas de prevenção e adaptação.</p>
+          <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">O estudo também apresenta indicadores sobre a capacidade dos municípios de responder a eventos como inundações e enxurradas. Em outro levantamento, que mede a sensibilidade social e estrutural aos alagamentos e às inundações, o município alcançou índice considerado alto, o maior do litoral paranaense. O resultado está associado principalmente às deficiências de infraestrutura municipal, que também receberam classificação alta.</p>
+          <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">Os dados do relatório colocam a Vila das Peças entre os territórios que exigem atenção diante das mudanças climáticas. A combinação entre erosão costeira, baixa altitude, exposição à elevação do nível do mar e presença de ecossistemas vulneráveis evidencia a necessidade de medidas de proteção ambiental e planejamento territorial.</p>
+        </div>
+      </article>
     </section>
 
-    <!-- ===================== FOTO COM LEGENDA AO LADO + CITAÇÃO PINCEL (PÁGINA 3) ===================== -->
-    <section class="relative overflow-hidden py-20 sm:py-28">
-      <div class="mx-auto max-w-5xl px-5">
+    <!-- casa_de_turista com legenda -->
+    <figure class="reveal mx-auto mt-20 max-w-5xl px-5">
+      <!-- REVISAR: arquivo informado no PDF como Fotos_convertidas/casa_de_turista (não está na lista da pasta src). Salve como src/fotos_convertidas/casa_de_turista.jpg -->
+      <button type="button" class="lb-trigger block w-full overflow-hidden rounded-2xl shadow-lg" data-src="./src/fotos_convertidas/casa_de_turista.jpg" data-cap="Casa do empresário Marcos Rogério Greca, construída de forma irregular. Autoria de Manoel Salvador." data-group="reportagem" aria-label="Ampliar foto">
+        <img src="./src/fotos_convertidas/casa_de_turista.jpg" onerror="this.onerror=null;this.src='./src/foto_exempo.jpg'" alt="Casa de veraneio construída de forma irregular na Ilha das Peças" loading="lazy" class="aspect-[16/9] w-full object-cover transition-transform duration-700 hover:scale-[1.03]" />
+      </button>
+      <figcaption class="photo-cap">Casa do empresário Marcos Rogério Greca, construída de forma irregular. Autoria de Manoel Salvador.</figcaption>
+    </figure>
 
-        <!-- Foto com legenda ao lado -->
-        <figure class="reveal grid items-center gap-8 rounded-2xl bg-sand p-6 shadow-sm md:grid-cols-12">
-          <div class="md:col-span-7 overflow-hidden rounded-xl">
-            <img src="./src/carrossel/foto_5.jpg" alt="Renato Caiçara mostrando a torre do Mato da Ilha na baía de Paranaguá" loading="lazy" class="aspect-[16/10] w-full object-cover" />
-          </div>
-          <figcaption class="md:col-span-5 border-l-4 border-amber pl-4 text-sm leading-relaxed text-ink/85">
-            Renato Caiçara mostrando a torre do Mato da Ilha que fazia parte de um antigo sistema de controle e vigilância da navegação na baía de Paranaguá. Autoria da foto: Daniel Chapaval
-          </figcaption>
-        </figure>
-
-        <!-- Texto normal -->
-        <div class="reveal mx-auto mt-14 max-w-3xl space-y-5 text-left sm:text-justify leading-relaxed text-ink/85">
-          <p>
-            O litoral do Paraná, que é o menor dentre os estados costeiros do país, tem uma extensão territorial de cerca de
-            98 km a 105 km de extensão. É composto por sete municípios e destaca-se por sua rica natureza, abrigando mais
-            de 120 praias, 50 ilhas e importantes áreas portuárias, como a de Paranaguá, uma das maiores do Brasil.
-            (SECRETARIA ESTADUAL DO TURISMO, 2025). O clima do litoral paranaense é predominantemente subtropical
-            úmido, sem um período seco definido, com verões quentes e geadas menos frequentes, as chuvas se tornam
-            ainda mais abundantes e as temperaturas no verão não chegam a ser tão altas. As temperaturas médias anuais
-            situam-se entre 19°C e 21°C, enquanto a precipitação média anual ultrapassa 2.000 mm, com maior
-            concentração de chuvas nos meses de verão. A influência do Oceano Atlântico e da Serra do Mar contribui para a
-            elevada umidade e para a regular distribuição das chuvas ao longo do ano. (Vanhoni; Mendonça, 2008).
-          </p>
-          <p>
-            Essa dinâmica atmosférica é controlada pela interação de sistemas tropicais e polares, além da forte influência
-            do oceano e do próprio relevo da região (Vanhoni; Mendonça, 2008). Mas, atualmente há alterações promovidas
-            pelas mudanças climáticas em curso, e por fenômenos cíclicos como o El Niño e La Niña, que também se
-            intensificam.
-          </p>
-        </div>
-
-        <!-- Texto destacado um pouco mais à direita com fonte maior entre aspas feita a pincel/serifa -->
-        <div class="reveal mt-16 flex justify-end">
-          <blockquote class="relative max-w-3xl md:w-4/5 rounded-2xl bg-sand/70 p-8 sm:p-10">
-            <span class="font-serif text-7xl leading-none text-amber block -mb-5 select-none" aria-hidden="true">“</span>
-            <p class="font-serif italic text-2xl font-semibold uppercase leading-snug tracking-wide text-forest sm:text-3xl">
-              ESSA DINÂMICA ATMOSFÉRICA É CONTROLADA PELA INTERAÇÃO DE SISTEMAS TROPICAIS E POLARES, ALÉM DA FORTE INFLUÊNCIA DO OCEANO E DO PRÓPRIO RELEVO DA REGIÃO
-            </p>
-            <span class="font-serif text-7xl leading-none text-amber block text-right -mt-5 select-none" aria-hidden="true">”</span>
-          </blockquote>
-        </div>
-
-        <!-- Texto normal conectando os dois textos -->
-        <p class="reveal mx-auto mt-12 max-w-3xl text-left sm:text-justify leading-relaxed text-ink/85">
-          O litoral do Paraná, que é o menor dentre os estados costeiros do país, tem uma extensão territorial de
-          cerca de 98 km a 105 km de extensão. É composto por sete municípios e destaca-se por sua rica natureza,
-          abrigando mais de 120 praias, 50 ilhas e importantes áreas portuárias, como a de Paranaguá, uma das
-          maiores do Brasil. (SECRETARIA ESTADUAL DO TURISMO, 2025). O clima do litoral paranaense é
-        </p>
-
-        <!-- Dois blocos com texto normal à esquerda da imagem -->
-        <div class="mt-14 space-y-10">
-          <div class="reveal grid items-center gap-8 rounded-2xl bg-sand p-6 md:grid-cols-2">
-            <p class="text-left sm:text-justify leading-relaxed text-ink/85">
-              O litoral do Paraná, que é o menor dentre os estados costeiros do país, tem uma extensão territorial de cerca de
-              98 km a 105 km de extensão. É composto por sete municípios e destaca-se por sua rica natureza, abrigando mais
-              de 120 praias, 50 ilhas e importantes áreas portuárias, como a de Paranaguá, uma das maiores do Brasil.
-              (SECRETARIA ESTADUAL DO TURISMO, 2025). O clima do litoral paranaense é
-            </p>
-            <img src="./src/carrossel/foto_4.jpg" alt="Pescadores observam o mar" loading="lazy" class="aspect-[16/10] w-full rounded-xl object-cover shadow-sm" />
-          </div>
-
-          <div class="reveal grid items-center gap-8 rounded-2xl bg-sand p-6 md:grid-cols-2">
-            <p class="text-left sm:text-justify leading-relaxed text-ink/85">
-              O litoral do Paraná, que é o menor dentre os estados costeiros do país, tem uma extensão territorial de cerca de
-              98 km a 105 km de extensão. É composto por sete municípios e destaca-se por sua rica natureza, abrigando mais
-              de 120 praias, 50 ilhas e importantes áreas portuárias, como a de Paranaguá, uma das maiores do Brasil.
-              (SECRETARIA ESTADUAL DO TURISMO, 2025). O clima do litoral paranaense é
-            </p>
-            <img src="./src/carrossel/foto_12.jpg" alt="Aparição da baleia que visita a Ilha" loading="lazy" class="aspect-[16/10] w-full rounded-xl object-cover shadow-sm" />
-          </div>
-        </div>
+    <!-- ===================== MODOS DE VIDA À MESA (página 12) ===================== -->
+    <article class="mx-auto max-w-3xl px-5 py-20 sm:py-24">
+      <h3 class="sub-title reveal ">Modos de vida à mesa</h3>
+      <div class="reveal mt-6">
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">A relação entre conservação ambiental e condições de vida é parte do trabalho de Jaqueline Pereira de Andrade. Técnica em Agropecuária e advogada formada pela Universidade Federal do Paraná, pelo Programa Nacional de Educação na Reforma Agrária (Pronera), ela é assessora jurídica da organização Terra de Direitos, onde atua na defesa dos direitos territoriais e das comunidades tradicionais.</p>
       </div>
-    </section>
+      <blockquote class="quote-block reveal mt-12"><p><span class="q-mark q-open" aria-hidden="true">“</span>As unidades de conservação são importantes, mas elas não foram concebidas para entender que os modos de vida dos que vivem nessa região, que mantiveram a proteção dessas regiões a vida inteira e, historicamente, sabem conviver e sabem proteger (esses territórios), a partir das suas regras próprias, a partir das suas lendas.<span class="q-mark q-close" aria-hidden="true">”</span><span class="quote-cite">(Jaqueline Andrade, advogada da Terra de Direitos)</span></p></blockquote>
+      <div class="reveal mt-12 space-y-5">
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">A trajetória da Vila das Peças revela que a preservação ambiental não pode ser pensada separadamente das condições de vida de quem habita o território. A garantia de água potável, atendimento à saúde, moradia e trabalho não é apenas uma demanda por infraestrutura, mas parte do direito de permanecer em um lugar onde gerações construíram suas histórias, conhecimentos e modos de vida.</p>
+        <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">Quando essas condições não são asseguradas, a conservação corre o risco de deixar de reconhecer justamente aqueles que, ao longo do tempo, estabeleceram uma relação de convivência com esse ambiente. O futuro da ilha e da população da Vila das Peças depende também da possibilidade de seus moradores continuarem fazendo parte dela, não apenas como guardiões de uma paisagem preservada, mas como uma comunidade viva, com direito de decidir seus próprios caminhos.</p>
+      </div>
+    </article>
 
-    <!-- ===================== MORADORES (PÁGINA 4) ===================== -->
+    <!-- ===================== MORADORES (página 13) ===================== -->
     <section id="moradores">
-      <!-- Foto de capa grandona com título em cima -->
-      <div class="relative flex h-72 items-center justify-center overflow-hidden sm:h-[26rem]">
-        <img src="./src/galeria/foto_79.jpg" alt="Moradores da Vila das Peças" loading="lazy" class="absolute inset-0 h-full w-full object-cover" />
-        <div class="absolute inset-0 bg-black/45"></div>
-        <h2 class="reveal relative px-5 text-center text-3xl font-extrabold uppercase tracking-wide text-white drop-shadow sm:text-5xl">
-          Conheça a história dos moradores
-        </h2>
+      <!-- Foto de capa grande com título em cima -->
+      <div class="relative flex h-72 items-center justify-center overflow-hidden sm:h-[30rem]">
+        <img src="./src/galeria/foto_79.jpg" alt="Morador pedala na beira da praia com uma criança na garupa" loading="lazy" class="absolute inset-0 h-full w-full object-cover" />
+        <div class="absolute inset-0 bg-black/40"></div>
+        <h2 class="reveal relative px-5 text-center text-3xl font-extrabold uppercase tracking-wide text-white drop-shadow sm:text-5xl">CONHEÇA A HISTÓRIA DOS MORADORES</h2>
       </div>
 
-      <!-- Lista das 6 entrevistas gerada pelo js/main.js (vídeos seguidos de texto na lateral) -->
-      <div id="moradoresList" class="mx-auto max-w-6xl space-y-16 px-5 py-20"></div>
+      <!-- Entrevistas: vídeo + texto na lateral (geradas pelo js/main.js a partir de MORADORES) -->
+      <div id="moradoresList" class="mx-auto max-w-6xl space-y-14 px-5 py-20"></div>
     </section>
 
-    <!-- ===================== PODCAST (PÁGINA 5) ===================== -->
+    <!-- ===================== PODCAST (página 14) ===================== -->
     <section id="podcast" class="bg-forest pb-20 text-white sm:pb-28">
-      <!-- Capa aérea mata e rio -->
-      <div class="relative flex h-64 items-center justify-center overflow-hidden sm:h-80">
-        <img src="./src/maps/mata_e_agua.jpg" alt="Vista aérea da mata e rio na Vila das Peças" loading="lazy" class="absolute inset-0 h-full w-full object-cover" />
-        <div class="absolute inset-0 bg-black/45"></div>
-        <h2 class="reveal relative text-center text-3xl font-extrabold uppercase tracking-[0.2em] text-white drop-shadow sm:text-5xl">
-          Podcast
-        </h2>
+      <div class="relative flex h-64 items-center justify-center overflow-hidden sm:h-96">
+        <img src="./src/maps/mata_e_agua.jpg" alt="Vista aérea da mata e do rio na Ilha das Peças" loading="lazy" class="absolute inset-0 h-full w-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-b from-black/30 to-forest"></div>
+        <h2 class="reveal relative text-center text-4xl font-extrabold uppercase tracking-[0.2em] text-white drop-shadow sm:text-6xl">PODCAST</h2>
       </div>
 
-      <!-- 5 Episódios do Spotify gerados pelo js/main.js -->
-      <div id="podcastList" class="mx-auto mt-14 max-w-4xl space-y-10 px-5"></div>
+      <!-- Episódios do Spotify (gerados pelo js/main.js a partir de PODCASTS) -->
+      <div id="podcastList" class="mx-auto mt-10 max-w-3xl space-y-10 px-5"></div>
     </section>
 
-    <!-- ===================== MAPAS E RELATÓRIOS (PÁGINA 6) ===================== -->
+    <!-- ===================== MAPAS E RELATÓRIOS (página 15) ===================== -->
     <section id="mapas" class="bg-sand py-20 sm:py-28">
-      <div class="mx-auto max-w-6xl px-5">
-        <h2 class="reveal text-center text-3xl font-light uppercase tracking-wide sm:text-5xl">Mapas e Relatórios</h2>
+      <div class="mx-auto max-w-5xl px-5">
+        <h2 class="reveal text-center text-3xl font-bold uppercase tracking-wide text-ink sm:text-5xl">MAPAS E RELATÓRIOS</h2>
 
-        <!-- Cadeados (texto normal à esquerda, cadeado à direita) -->
-        <div class="mt-14 space-y-10">
-          <article class="reveal grid items-center gap-8 rounded-2xl bg-white p-6 shadow-sm md:grid-cols-[1fr_220px]">
-            <div>
-              <h3 class="text-lg font-bold text-amber-dark">Relatório 01</h3>
-              <p class="mt-2 text-left sm:text-justify leading-relaxed text-ink/85">
-                Jéssica Ritta, sua mãe e sua avó compartilham histórias, memórias e experiências de vida na Ilha
-                das Peças. Por meio das lembranças de três gerações de mulheres, a conversa percorre as
-                transformações da comunidade, os desafios de viver em uma ilha e as mudanças que marcaram o
-                cotidiano de seus moradores ao longo do tempo.
-              </p>
-              <p class="mt-3 text-left sm:text-justify leading-relaxed text-ink/85">
-                A entrevista resgata a história familiar e a relação das entrevistadas com o lugar onde vivem. Da
-                infância às experiências da vida adulta, passando pela formação de suas famílias e pela criação
-                dos filhos, as três mulheres ajudam a compreender o papel dos vínculos familiares, da convivência
-                comunitária e dos conhecimentos transmitidos entre gerações, que contribuem para manter viva
-                a memória e a identidade caiçara.
-              </p>
-            </div>
-            <a href="#" class="lock-card group" aria-label="Abrir relatório 01">
-              <img src="./src/maps/barco_nome_da_ilha.jpg" alt="Capa do relatório 01" loading="lazy" class="h-full w-full object-cover" />
-              <span class="lock-badge"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="currentColor"><path d="M17 9V7a5 5 0 00-10 0v2H5v12h14V9h-2zm-8-2a3 3 0 016 0v2H9V7z"/></svg></span>
-            </a>
-          </article>
-
-          <article class="reveal grid items-center gap-8 rounded-2xl bg-white p-6 shadow-sm md:grid-cols-[1fr_220px]">
-            <div>
-              <h3 class="text-lg font-bold text-amber-dark">Relatório 02</h3>
-              <p class="mt-2 text-left sm:text-justify leading-relaxed text-ink/85">
-                Jéssica Ritta, sua mãe e sua avó compartilham histórias, memórias e experiências de vida na Ilha das Peças. Por
-                meio das lembranças de três gerações de mulheres, a conversa percorre as transformações da comunidade, os
-                desafios de viver em uma ilha e as mudanças que marcaram o cotidiano de seus moradores ao longo do tempo.
-              </p>
-              <p class="mt-3 text-left sm:text-justify leading-relaxed text-ink/85">
-                A entrevista resgata a história familiar e a relação das entrevistadas com o lugar onde vivem. Da infância às
-                experiências da vida adulta, passando pela formação de suas famílias e pela criação dos filhos, as três mulheres
-                ajudam a compreender o papel dos vínculos familiares, da convivência comunitária e dos conhecimentos
-                transmitidos entre gerações, que contribuem para manter viva a memória e a identidade caiçara.
-              </p>
-            </div>
-            <a href="#" class="lock-card group" aria-label="Abrir relatório 02">
-              <img src="./src/maps/mata_e_agua.jpg" alt="Capa do relatório 02" loading="lazy" class="h-full w-full object-cover" />
-              <span class="lock-badge"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="currentColor"><path d="M17 9V7a5 5 0 00-10 0v2H5v12h14V9h-2zm-8-2a3 3 0 016 0v2H9V7z"/></svg></span>
-            </a>
-          </article>
+        <!-- Textos com estética de botão: o card inteiro é um link -->
+        <div class="mt-12 space-y-5">
+        <a href="https://lageamb.ufpr.br/territorio-caicara/#flipbook-df_14392/1/" target="_blank" rel="noopener noreferrer" class="doc-card reveal group">
+          <span class="doc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5zM14 3v5h5M9 13h6M9 17h6"/></svg></span>
+          <span class="flex-1">
+            <span class="block font-bold text-forest">Relatório Território Caiçara</span>
+            <span class="mt-2 block text-sm leading-relaxed text-ink/80">Pesquisa desenvolvida pela Universidade Federal do Paraná (UFPR) que reúne informações sobre as comunidades caiçaras do litoral paranaense. O estudo apresenta dados sobre população, moradia, atividades econômicas, ocupação territorial e transformações nos modos de vida. Explore o relatório e conheça os resultados sobre a Vila das Peças.</span>
+          </span>
+          <span class="doc-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="https://terradedireitos.org.br/biblioteca/publicacoes/cadernos/51/protocolo-de-consulta-da-comunidade-tradicional-caicara-da-vila-das-pecas-pr/24223" target="_blank" rel="noopener noreferrer" class="doc-card reveal group">
+          <span class="doc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5zM14 3v5h5M9 13h6M9 17h6"/></svg></span>
+          <span class="flex-1">
+            <span class="block font-bold text-forest">Protocolo de Consulta da Comunidade</span>
+            <span class="mt-2 block text-sm leading-relaxed text-ink/80">Documento elaborado pelos moradores da Vila das Peças para estabelecer como devem ser consultados e participar de decisões que possam afetar seu território, seus direitos e seu modo de vida. Conheça o protocolo e entenda como a comunidade reivindica seu direito de ser ouvida.</span>
+          </span>
+          <span class="doc-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="https://www.gov.br/icmbio/pt-br/assuntos/unidade-de-conservacao/unidades-de-biomas/marinho/lista-de-ucs/parna-do-superagui/arquivos/plano_de_manejo_parna_do_superagui.pdf" target="_blank" rel="noopener noreferrer" class="doc-card reveal group">
+          <span class="doc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5zM14 3v5h5M9 13h6M9 17h6"/></svg></span>
+          <span class="flex-1">
+            <span class="block font-bold text-forest">Plano de Manejo – Parque Nacional do Superagui</span>
+            <span class="mt-2 block text-sm leading-relaxed text-ink/80">Documento técnico que estabelece as diretrizes de conservação, uso e gestão do Parque Nacional do Superagui. Reúne informações sobre a biodiversidade, as características socioambientais da região, o zoneamento e as regras que orientam a administração da unidade de conservação.</span>
+          </span>
+          <span class="doc-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="https://www.gov.br/icmbio/pt-br/assuntos/unidade-de-conservacao/unidades-de-biomas/marinho/lista-de-ucs/parna-do-superagui/informacoes-sobre-visitacao-2013-parna-do-superagui" target="_blank" rel="noopener noreferrer" class="doc-card reveal group">
+          <span class="doc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></span>
+          <span class="flex-1">
+            <span class="block font-bold text-forest">Mapas e limites das áreas protegidas</span>
+            <span class="mt-2 block text-sm leading-relaxed text-ink/80">Consulte os mapas que apresentam a localização e a delimitação do Parque Nacional do Superagui, além dos limites das demais unidades de conservação e áreas protegidas que compõem a região. O material permite visualizar a distribuição territorial das áreas de proteção ambiental no litoral paranaense.</span>
+          </span>
+          <span class="doc-arrow" aria-hidden="true">→</span>
+        </a>
         </div>
-
-        <!-- Mapas -->
-        <div class="mt-20 grid items-start gap-10 md:grid-cols-2">
-          <figure class="reveal">
-            <button type="button" data-src="./src/maps/barco_nome_da_ilha.jpg" data-cap="Guaraqueçaba — Ilha das Peças, Ilha do Superagui e Limite do Parque Nacional do Superagui" class="lb-trigger block w-full overflow-hidden rounded-2xl shadow-md">
-              <img src="./src/maps/barco_nome_da_ilha.jpg" alt="Mapa da Ilha das Peças e Ilha do Superagui" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-500 hover:scale-105" />
-            </button>
-            <figcaption class="mt-4 text-left sm:text-justify text-sm leading-relaxed text-ink/80">
-              <strong class="text-amber-dark">Guaraqueçaba — Ilha das Peças e Ilha do Superagui.</strong> Limite do Parque Nacional do Superagui e Oceano Atlântico.
-            </figcaption>
-          </figure>
-
-          <figure class="reveal" style="transition-delay:.1s">
-            <button type="button" data-src="./src/maps/mata_e_agua.jpg" data-cap="Mapa das Unidades de Conservação da Área de Estudo" class="lb-trigger block w-full overflow-hidden rounded-2xl shadow-md">
-              <img src="./src/maps/mata_e_agua.jpg" alt="Mapa das Unidades de Conservação" loading="lazy" class="aspect-[4/3] w-full object-cover transition-transform duration-500 hover:scale-105" />
-            </button>
-            <figcaption class="mt-4 text-left sm:text-justify text-sm leading-relaxed text-ink/80">
-              <strong class="text-amber-dark">Unidades de Conservação.</strong> Área de estudo no litoral norte do Paraná.
-            </figcaption>
-          </figure>
-        </div>
-
-        <!-- Mapa do litoral (largura total) -->
-        <figure class="reveal mt-12 rounded-2xl bg-white p-6 shadow-lg">
-          <button type="button" data-src="./src/maps/mapa_ilhas_goura.png" data-cap="Litoral Paranaense — No coração da Grande Reserva Mata Atlântica" class="lb-trigger block w-full overflow-hidden rounded-xl">
-            <img src="./src/maps/mapa_ilhas_goura.png" alt="Mapa ilustrado do Litoral Paranaense" loading="lazy" class="w-full object-cover transition-transform duration-500 hover:scale-[1.02]" />
-          </button>
-          <figcaption class="mt-4 text-sm leading-relaxed text-ink/85">
-            <strong class="text-forest">Litoral Paranaense:</strong> No coração da Grande Reserva Mata Atlântica, o litoral norte do Paraná abriga vilarejos, ilhas, pequenas comunidades tradicionais e inúmeras atrações pouco conhecidas de turistas e viajantes. Esta é uma região rica em biodiversidade, história, cultura e belezas naturais. Prepare-se para descobrir as surpresas do litoral norte do Paraná!
-          </figcaption>
-        </figure>
       </div>
+
+      <!-- Mapa do litoral — grande -->
+      <figure class="reveal mx-auto mt-16 max-w-6xl px-5">
+        <button type="button" class="lb-trigger block w-full overflow-hidden rounded-2xl bg-white p-2 shadow-xl sm:p-3" data-src="./src/maps/mapa_ilhas_goura.png" data-cap="Criação do mapa: Felipe Mayerle (2023) Mandato Deputado Goura" data-group="mapa" aria-label="Ampliar mapa do litoral paranaense">
+          <img src="./src/maps/mapa_ilhas_goura.png" alt="Mapa ilustrado do litoral paranaense, com ilhas, comunidades e fauna da região" loading="lazy" class="w-full rounded-xl object-contain transition-transform duration-700 hover:scale-[1.02]" />
+        </button>
+        <figcaption class="mt-4 text-center text-sm font-semibold text-amber-dark">Criação do mapa: Felipe Mayerle (2023) Mandato Deputado Goura</figcaption>
+      </figure>
     </section>
 
-    <!-- ===================== GALERIA DE FOTOS — PRÉVIA (PÁGINA 7) ===================== -->
-    <section id="fotografias" class="py-20 sm:py-28">
+    <!-- ===================== GALERIA — PRÉVIA (a galeria completa fica em galeria.html) ===================== -->
+    <section id="galeria" class="py-20 sm:py-28">
       <div class="mx-auto max-w-7xl px-5">
-        <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
-          <h2 class="reveal text-3xl font-light uppercase tracking-wide sm:text-5xl">Galeria de Fotos</h2>
+        <div class="flex flex-col items-center justify-between gap-5 sm:flex-row">
+          <h2 class="reveal text-3xl font-light uppercase tracking-wide sm:text-5xl">GALERIA DE FOTOS</h2>
           <a href="./galeria.html" class="btn-primary">Abrir galeria completa →</a>
         </div>
-
-        <!-- Prévia com somente as fotos sem legendas (gerada pelo js/main.js) -->
-        <div id="galeriaPreview" class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+        <!-- Somente as fotos, sem legendas (gerada pelo js/main.js) -->
+        <div id="galeriaPreview" class="mt-12 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3"></div>
       </div>
     </section>
 
-    <!-- ===================== DIÁRIO DE BORDO (PÁGINAS 8, 9 E 10) ===================== -->
+    <!-- ===================== DIÁRIO DE BORDO (páginas 17, 18 e 19) ===================== -->
     <section id="diario" class="relative overflow-hidden bg-sand/50 py-20 sm:py-28">
       <div class="relative mx-auto max-w-3xl px-5">
-        <!-- Desenho da casinha -->
-        <img src="./src/diario/desenho_casinha.png" alt="" aria-hidden="true" loading="lazy" class="reveal mx-auto mb-6 h-28 w-auto object-contain sm:h-36" />
+        <img src="./src/diario/desenho_casinha.png" alt="" aria-hidden="true" loading="lazy" class="reveal mx-auto mb-6 h-32 w-auto object-contain sm:h-44" />
+        <h2 class="reveal text-center text-3xl font-light uppercase tracking-wide sm:text-5xl">DIÁRIO DE BORDO</h2>
+        <p class="reveal mt-8 text-left text-lg leading-relaxed text-ink/85 sm:text-justify">Este é um espaço para guardar os caminhos que percorri, com memórias, observações e fragmentos do que não caberiam em uma reportagem. Aqui registro um pouco dos bastidores da construção dessa trajetória: das viagens de barco, conversas, descobertas e dúvidas. Com as impressões de quem chega de fora, tenta compreender um território e, aos poucos, descobre que cada resposta abre uma nova pergunta.</p>
 
-        <h2 class="reveal text-center text-3xl font-light uppercase tracking-wide sm:text-5xl">Diário de Bordo</h2>
+        <div class="diary mt-14 space-y-5">
+          <h3 class="diary-date">13 de setembro de 2025</h3>
+          <p>A primeira vez que desembarquei na Ilha das Peças, é sábado de uma manhã nublada. Tudo é calmo, não há som de crianças brincando, nem cachorros, o mar também é tranquilo e sem ondas.</p>
+          <p>O trapiche fica em frente a um restaurante onde os moradores observam os alunos do projeto de extensão, caminhando com caixas de material de atendimento médico e didático. Caminhamos até o posto de saúde.</p>
+          <p>(Esse trecho estou resgatando da memória, refazendo os passos, e agora, com o trajeto fresco da minha última viagem, percebo como a vila é bem menor do que pareceu na primeira vez.)</p>
+          <p>Nunca havia pisado em uma ilha antes, e conhecia pouco sobre o litoral paranaense, me limitava ao balneário de Pontal do Sul, esticando até a Ilha do Mel, rota conhecida do turismo e nada mais.</p>
+          <p>Quando entrei oficialmente para o projeto de extensão da universidade, que está há alguns anos indo mensalmente até comunidades caiçaras para atender nos postos de saúde e nas casas, percebi que meu nível de conhecimento sobre medicina e a história caiçara eram bem similares.</p>
+          <p>Durante a viagem de barco, criava cenários de como seriam as casas, lembrava das ribeirinhas em estruturas de madeira e barcos presos próximos delas.</p>
+          <p>A primeira surpresa: casas de tijolo, no chão mesmo, como um bairro metropolitano, algumas com muros, portões, janelas, grades de metal branco modernas, com portas de vidro e telhas de barro, outras mais novas, de eternit, cinzas e onduladas.</p>
+          <p>Andávamos rápido e eu não conseguia capturar o suficiente de tudo aquilo, tudo de novo dali e, ao mesmo tempo, idêntico a uma cidade do interior, com o varal de roupas em frente à porta, bicicletas no chão, a quadra de futebol e a escola municipal.</p>
+          <p>Há uma trilha formada pelas pisadas, que vai da lateral do restaurante guiando naturalmente ao postinho, a quantidade de grama mostra o trajeto de maior circulação.</p>
+          <p>A minha cabeça girava enquanto conversava com moradoras, disso salvei algumas anotações no bloco de notas do celular, um tipo de lista confusa:</p>
+          <ul class="diary-list"><li>moradora vendeu a casa para curitibanos e, no lugar, fizeram um airbnb</li><li>há alguns gatos sem donos ao redor</li><li>um pinscher marrom faz companhia, como cachorros param numa ilha?</li><li>o restaurante é uma cooperativa só de mulheres</li><li>pessoas de fora estão construindo aqui para as férias</li></ul>
 
-        <p class="reveal mt-6 text-center text-lg font-medium leading-relaxed text-ink/85">
-          Este é um espaço para guardar os caminhos que percorri, com memórias, observações e
-          fragmentos do que não caberiam em uma reportagem. Aqui registro um pouco dos
-          bastidores da construção dessa trajetória: das viagens de barco, conversas, descobertas e
-          dúvidas. Com as impressões de quem chega de fora, tenta compreender um território e,
-          aos poucos, descobre que cada resposta abre uma nova pergunta.
-        </p>
-
-        <div class="mt-14 space-y-6 text-left sm:text-justify leading-relaxed text-ink/90">
-          <h3 class="text-xl font-bold text-forest pt-2">13 de setembro de 2025</h3>
-
-          <p>
-            A primeira vez que desembarquei na Ilha das Peças, é sábado de uma manhã nublada. Tudo é calmo, não há som de crianças
-            brincando, nem cachorros, o mar também é tranquilo e sem ondas.
-          </p>
-          <p>
-            O trapiche fica em frente a um restaurante onde os moradores observam os alunos do projeto de extensão, caminhando com
-            caixas de material de atendimento médico e didático. Caminhamos até o posto de saúde.
-          </p>
-          <p>
-            (Esse trecho estou resgatando da memória, refazendo os passos, e agora, com o trajeto fresco da minha última viagem, percebo
-            como a vila é bem menor do que pareceu na primeira vez.)
-          </p>
-          <p>
-            Nunca havia pisado em uma ilha antes, e conhecia pouco sobre o litoral paranaense, me limitava ao balneário de Pontal do Sul,
-            esticando até a Ilha do Mel, rota conhecida do turismo e nada mais.
-          </p>
-          <p>
-            Quando entrei oficialmente para o projeto de extensão da universidade, que está há alguns anos indo mensalmente até
-            comunidades caiçaras para atender nos postos de saúde e nas casas, percebi que meu nível de conhecimento sobre medicina e
-            a história caiçara eram bem similares.
-          </p>
-          <p>
-            Durante a viagem de barco, criava cenários de como seriam as casas, lembrava das ribeirinhas em estruturas de madeira e
-            barcos presos próximos delas.
-          </p>
-          <p>
-            A primeira surpresa: casas de tijolo, no chão mesmo, como um bairro metropolitano, algumas com muros, portões, janelas,
-            grades de metal branco modernas, com portas de vidro e telhas de barro, outras mais novas, de eternit, cinzas e onduladas.
-          </p>
-          <p>
-            Andávamos rápido e eu não conseguia capturar o suficiente de tudo aquilo, tudo de novo dali e, ao mesmo tempo, idêntico a
-            uma cidade do interior, com o varal de roupas em frente à porta, bicicletas no chão, a quadra de futebol e a escola municipal.
-          </p>
-          <p>
-            Há uma trilha formada pelas pisadas, que vai da lateral do restaurante guiando naturalmente ao postinho, a quantidade de
-            grama mostra o trajeto de maior circulação.
-          </p>
-          <p>
-            A minha cabeça girava enquanto conversava com moradoras, disso salvei algumas anotações no bloco de notas do celular, um
-            tipo de lista confusa:
-          </p>
-
-          <ul class="diary-entry list-disc space-y-2 pl-6 text-left">
-            <li>moradora vendeu a casa para curitibanos e, no lugar, fizeram um airbnb</li>
-            <li>há alguns gatos sem donos ao redor</li>
-            <li>um pinscher marrom faz companhia, como cachorros param numa ilha?</li>
-            <li>o restaurante é uma cooperativa só de mulheres</li>
-            <li>pessoas de fora estão construindo aqui para as férias</li>
-          </ul>
-
-          <!-- Foto do cachorro + desenho da baleia lado a lado do mesmo tamanho -->
-          <figure class="reveal my-8 rounded-2xl bg-white p-5 shadow-sm">
-            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              <img src="./src/diario/cachorro_marrom.png" alt="Foto do cachorro que acompanhava a equipe" loading="lazy" class="aspect-square w-full rounded-xl object-cover" />
-              <div class="flex aspect-square w-full items-center justify-center rounded-xl bg-sand p-6">
-                <img src="./src/diario/desenho_baleia.png" alt="" aria-hidden="true" loading="lazy" class="h-4/5 w-4/5 object-contain" />
+          <!-- Foto do cachorro + desenho da baleia, lado a lado, mesmo tamanho -->
+          <figure class="diary-fig reveal">
+            <div class="grid grid-cols-2 gap-3 sm:gap-5">
+              <button type="button" class="lb-trigger block overflow-hidden rounded-xl" data-src="./src/diario/cachorro_marrom.png" data-cap="Foto do cachorro que acompanhava a equipe. Foto: Vitória Smarci." data-group="diario" aria-label="Ampliar foto do cachorro">
+                <img src="./src/diario/cachorro_marrom.png" alt="Cachorro marrom que acompanhava a equipe" loading="lazy" class="aspect-square w-full object-cover transition-transform duration-500 hover:scale-105" />
+              </button>
+              <div class="flex aspect-square w-full items-center justify-center rounded-xl bg-sand p-4">
+                <img src="./src/diario/desenho_baleia.png" alt="" aria-hidden="true" loading="lazy" class="h-full w-full object-contain" />
               </div>
             </div>
-            <figcaption class="mt-3 text-left text-sm text-ink/75">
-              Foto do cachorro que acompanhava a equipe. Foto: Vitória Smarci.
-            </figcaption>
+            <figcaption>Foto do cachorro que acompanhava a equipe. Foto: Vitória Smarci.</figcaption>
           </figure>
 
-          <p>
-            Perto do meio-dia, saí para explorar "o outro lado" da vila, com outras pessoas da equipe. Nessa outra
-            faixa de área havia casas modernas de alvenaria, deques, homens com roupas e coletes estilo "faria
-            lima", fazendo churrasco em uma varanda grande. No mar estavam barcos e jetskis cujo valor nenhum
-            de nós conseguia imaginar. Soubemos que ali era a parte conhecida da ilha como a faixa de veraneio
-            dos turistas que encontraram na vila a paz para as férias, descolada, regada a bebida cara e sertanejo.
-          </p>
-          <p>Éramos estrangeiros observando forasteiros.</p>
-          <p>
-            Na UBS conheci a Jéssica, que aguardava ser atendida, dela soube que a vila tem associação de
-            moradores, da qual ela é vice, e também presença do ICMBio. Na época ela era agente temporária.
-          </p>
-          <p>
-            Quem atendia era a Mariana, que ainda era médica terceirizada contratada pelo município, moradora
-            de Peças, cheia de histórias.
-          </p>
-          <p>
-            Finalizados os atendimentos, na volta para o trapiche, um barco cheio de homens sem camisa, uma
-            música alta tocava, pareciam mais de vinte. Seguravam cervejas e riam enquanto alguns faziam piadas
-            inaudíveis para as integrantes do projeto.
-          </p>
-          <p>
-            É um dos passeios vindos da terra vizinha, a Ilha do Mel. Parece que lá já não há o que os entreter mais.
-          </p>
-          <p>
-            Na volta de Peças, sabia que nada seria como antes. Um universo inteiro se abriu diante de mim, uma
-            curitibana pequenininha, com vontade de saber mais.
-          </p>
+          <p>Perto do meio-dia, saí para explorar “o outro lado” da vila, com outras pessoas da equipe, Nessa outra faixa de área havia casas modernas de alvenaria, deques, homens com roupas e coletes estilo “faria lima”, fazendo churrasco em uma varanda grande. no mar estavam barcos e jetskis cujo valor nenhum de nós conseguia imaginar. Soubemos que ali era a parte conhecida da ilha como a faixa de veraneio dos turistas que encontraram na vila a paz para as férias, descolada, regada a bebida cara e a sertanejo.</p>
+          <p>Éramos estrangeiros observando forasteiros</p>
+          <img src="./src/diario/desenho_chinelo.png" alt="" aria-hidden="true" loading="lazy" class="float-right ml-4 h-24 w-auto object-contain sm:h-28" />
+          <p>Na UBS conheci a Jéssica, que aguardava ser atendida, dela soube que a vila tem associação de moradores, da qual ela é vice, e também presença do ICMBio, Na época ela era agente temporária.</p>
+          <p>Quem atendia era a Mariana, que ainda era médica terceirizada contratada pelo município, moradora de Peças, cheia de histórias.</p>
+          <p>Finalizados os atendimentos, na volta para o trapiche, um barco cheio de homens sem camisa, uma música alta tocava, pareciam mais de vinte. seguravam cervejas e riam enquanto alguns faziam piadas inaudíveis para as integrantes do projeto.</p>
+          <p>É um dos passeios vindos da terra vizinha, a Ilha do Mel. parece que lá já não há o que os entretar mais.</p>
+          <p>Na volta de Peças, sabia que nada seria como antes. um universo inteiro se abriu diante de mim, uma curitibana pequenininha, com vontade de saber mais.</p>
+          <p>Em dezembro de 2025, reuni dados, relatórios, livros, reportagens, todo material que mencionasse a ilha das Peças. meu estômago embrulhava com a ansiedade em pensar que um dia teria que encarar a viagem de barco sozinha para concretizar o projeto de reportagem.</p>
+          <p>Segui pensando com quem deveria conversar, quais lugares fotografar, o que não poderia esquecer de jeito nenhum. O check list ganhou páginas. como fazer caber em uma web reportagem, na era do consumo rápido da informação, tudo que atravessa a comunidade há séculos? a vida caiçara, a vida marinha, colonização, crise da saúde, a especulação imobiliária, a religião, conflitos, proteção ambiental. vou dar um jeito.</p>
+          <p>Com todas as pessoas com quem pretendo conversar avisadas, pauta alinhada, Vila das Peças, lá vou eu.</p>
 
-          <!-- Desenho do chinelo -->
-          <div class="py-3 flex justify-center">
-            <img src="./src/diario/desenho_chinelo.png" alt="" aria-hidden="true" loading="lazy" class="h-24 w-auto object-contain" />
-          </div>
+          <h3 class="diary-date">30 de agosto de 2026</h3>
+          <p>Saí de Curitiba sábado cedo com destino a Paranaguá, a cidade-mãe do Paraná, onde a colonização começou. Caminhei até a ilha dos Valadares, conectada por uma ponte. Entrevistei um historiador. Era meio-dia e voltei para o trapiche de embarque ainda zonza com o banho de informações.</p>
+          <p>No táxi náutico, como é chamado o transporte usado por moradores e turistas para chegar à ilha, um menino de uns 10 anos me cobrou a passagem no valor de 40 reais para turistas e 30 reais para moradores. Além do piloto, eu e o garoto, mais uns seis tripulantes. Nas bagagens, malas, caixas de comida, saco de batata, leite, latas de tinta e sacolas de roupas.</p>
 
-          <p>
-            Em dezembro de 2025, reuni dados, relatórios, livros, reportagens, todo material que mencionasse a Ilha das Peças.
-            Meu estômago embrulhava com a ansiedade em pensar que um dia teria que encarar a viagem de barco sozinha
-            para concretizar o projeto de reportagem.
-          </p>
-          <p>
-            Segui pensando com quem deveria conversar, quais lugares fotografar, o que não poderia esquecer de jeito nenhum.
-            O check list ganhou páginas. Como fazer caber em uma web reportagem, na era do consumo rápido da informação,
-            tudo que atravessa a comunidade há séculos? A vida caiçara, a vida marinha, colonização, crise da saúde, a
-            especulação imobiliária, a religião, conflitos, proteção ambiental. Vou dar um jeito.
-          </p>
-          <p>
-            Com todas as pessoas com quem pretendo conversar avisadas, pauta alinhada, Vila das Peças, lá vou eu.
-          </p>
-
-          <h3 class="text-xl font-bold text-forest pt-4">30 de agosto de 2026</h3>
-
-          <p>
-            Saí de Curitiba sábado cedo com destino a Paranaguá, a cidade-mãe do Paraná, onde a colonização começou. Caminhei até a
-            ilha dos Valadares, conectada por uma ponte. Entrevistei um historiador. Era meio-dia e voltei para o trapiche de embarque
-            ainda zonza com o banho de informações.
-          </p>
-          <p>
-            No táxi náutico, como é chamado o transporte usado por moradores e turistas para chegar à ilha, um menino de uns 10 anos me
-            cobrou a passagem no valor de 40 reais para turistas e 30 reais para moradores. Além do piloto, eu e o garoto, mais uns seis
-            tripulantes. Nas bagagens, malas, caixas de comida, saco de batata, leite, latas de tinta e sacolas de roupas.
-          </p>
-
-          <!-- Foto do saco de batatas -->
-          <figure class="reveal my-8 rounded-2xl bg-white p-5 shadow-sm">
-            <img src="./src/diario/saco_de_batatas.png" alt="Saco de batatas transportado no barco até a ilha" loading="lazy" class="max-h-[440px] w-full rounded-xl object-cover" />
-            <figcaption class="mt-3 text-left text-sm text-ink/75">
-              O saco de batatas que dividiu o barco comigo até a ilha, chinelos havaianas, bolachas e amaciantes na mercearia da Vila. Foto: Vitória Smarci.
-            </figcaption>
+          <figure class="diary-fig reveal">
+            <button type="button" class="lb-trigger block w-full overflow-hidden rounded-xl" data-src="./src/diario/saco_de_batatas.png" data-cap="O saco de batatas que dividiu o barco comigo até a ilha, chinelos havaianas, bolachas e amaciantes na mercearia da Vila. Foto: Vitória Smarci." data-group="diario" aria-label="Ampliar foto do saco de batatas">
+              <img src="./src/diario/saco_de_batatas.png" alt="Saco de batatas transportado no barco até a ilha" loading="lazy" class="max-h-[460px] w-full object-cover transition-transform duration-500 hover:scale-[1.03]" />
+            </button>
+            <figcaption>O saco de batatas que dividiu o barco comigo até a ilha, chinelos havaianas, bolachas e amaciantes na mercearia da Vila. Foto: Vitória Smarci.</figcaption>
           </figure>
 
-          <p>
-            Sem sinal de internet de dados móveis, recorri logo na chegada à ajuda dos moradores e uma adolescente me guiou até a
-            pousada. A mesma trilha se estende para os fundos da ilha, e no caminho passamos por trás das casas dos turistas que ficam de
-            frente para o mar.
-          </p>
+          <p>Sem sinal de internet de dados móveis, recorri logo na chegada à ajuda dos moradores e uma adolescente me guiou até a pousada. A mesma trilha se estende para os fundos da ilha, e no caminho passamos por trás das casas dos turistas que ficam de frente para o mar.</p>
 
-          <!-- Foto do adolescente apressado + desenho do coqueiro do mesmo tamanho -->
-          <figure class="reveal my-8 rounded-2xl bg-white p-5 shadow-sm">
-            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              <img src="./src/diario/adolescente_apressado.png" alt="Adolescente guiando pela trilha marcada no chão" loading="lazy" class="aspect-square w-full rounded-xl object-cover" />
-              <div class="flex aspect-square w-full items-center justify-center rounded-xl bg-sand p-6">
-                <img src="./src/diario/desenho_coqueiro.png" alt="" aria-hidden="true" loading="lazy" class="h-4/5 w-4/5 object-contain" />
+          <!-- Foto do adolescente + desenho do coqueiro, lado a lado, mesmo tamanho -->
+          <figure class="diary-fig reveal">
+            <div class="grid grid-cols-2 gap-3 sm:gap-5">
+              <button type="button" class="lb-trigger block overflow-hidden rounded-xl" data-src="./src/diario/adolescente_apressado.png" data-cap="Adolescente apressado me guia pela trilha marcada no chão. Foto: Vitória Smarci." data-group="diario" aria-label="Ampliar foto do adolescente na trilha">
+                <img src="./src/diario/adolescente_apressado.png" alt="Adolescente caminhando apressado pela trilha marcada no chão" loading="lazy" class="aspect-square w-full object-cover transition-transform duration-500 hover:scale-105" />
+              </button>
+              <div class="flex aspect-square w-full items-center justify-center rounded-xl bg-sand p-4">
+                <img src="./src/diario/desenho_coqueiro.png" alt="" aria-hidden="true" loading="lazy" class="h-full w-full object-contain" />
               </div>
             </div>
-            <figcaption class="mt-3 text-left text-sm text-ink/75">
-              Adolescente apressado me guia pela trilha marcada no chão. Foto: Vitória Smarci.
-            </figcaption>
+            <figcaption>Adolescente apressado me guia pela trilha marcada no chão. Foto: Vitória Smarci.</figcaption>
           </figure>
 
-          <p>
-            Observo atentamente cada quintal, não há animais de estimação, apenas um morador tem um galinheiro de cerca bem
-            fechada com algumas galinhas.
-          </p>
-          <p>
-            O som dos pássaros é diferente, a mata também, nada ali me lembra algo antes conhecido.
-          </p>
-          <p>
-            Deixo a mala no quarto e saio em busca dos personagens. O dono do restaurante me indica falar com uma das mulheres da
-            cooperativa. Na volta para a pousada tiro fotos pela vila, detalhes da arquitetura, das prateleiras da mercearia cheia de
-            ultraprocessados, o pescador pintando um novo barco, outros varrendo as folhas da areia, um capricho quase excessivo.
-          </p>
-          <p>
-            No fim da tarde já estava marcada entrevista com a Jéssica, liderança comunitária: junto da filha recém-nascida, da mãe e da avó
-            dela. Quatro gerações de mulheres e fases muito diferentes do mesmo território para compartilhar.
-          </p>
-          <p>
-            Dormi às 22h com o som de uma chuva densa, preocupada com a possibilidade de gravações no dia seguinte. Domingo de
-            manhã, um novo dia cinza, e após o café saí a andar pela praia e registrar algumas informações.
-          </p>
-          <p>
-            Às 9h, a marca deixada pela maré em frente às casas dos turistas mostra a menor distância do mar até a porta das casas, os
-            gravetos e lixos domésticos acumulados na areia indicam: 60 pés aonde o mar chegou em um dia de chuva. Naquele momento
-            contei de novo até a água, 120 pés, um coladinho no outro.
-          </p>
-          <p>
-            No horizonte há um pescador jogando a rede de arrasto e, a cerca de cinco metros dele, um turista faz manobras de jetski
-            enquanto conhecidos dele riem num barco próximo. Sigo andando para o trapiche.
-          </p>
-          <p>
-            Está garoando, um chuvisco gelado. Perto dos meus pés estão os botos e a curiosidade parece ser mútua. Ficam em uma dança
-            de subir e descer na água. Brigam entre si, são duas duplas. A divisão do espaço marítimo entre eles é clara.
-          </p>
-          <p>
-            Encontro Mariana, que agora é apenas uma moradora formada em medicina, não mais a serviço do Estado. Ela me leva até
-            a casa do Renato, liderança caiçara. Nossa entrevista foi um sucesso, com a Mariana também. Almoçamos juntas e me
-            despedi dela para retornar a Paranaguá.
-          </p>
-          <p>
-            Os moradores me olham como se a pergunta de quem eu era e o que fazia por ali viesse à boca e voltasse para dentro. Um
-            cachorro enorme de um pescador se aproxima, sente meu cheiro urbano e se afasta, não tinha nada do interesse dele.
-          </p>
-          <p>
-            Olho a bolsa mil vezes, com a certeza de estar com os cartões de memória. Não esqueci nada. Só o meu guarda-chuva, o
-            que me fez pegar um temporal de lavar a alma no centro histórico de Paranaguá. Na rodoviária me chacoalhava como um
-            cão molhado.
-          </p>
-          <p>
-            Domingo à noite, de volta à minha terra-mãe, fui recebida com granizo em Curitiba, no "bem-vinda de volta" mais agressivo
-            que já recebi.
-          </p>
+          <p>Observo atentamente cada quintal, não há animais de estimação, apenas um morador tem um galinheiro de cerca bem fechada com algumas galinhas.</p>
+          <p>O som dos pássaros é diferente, a mata também, nada ali me lembra algo antes conhecido.</p>
+          <p>Deixo a mala no quarto e saio em busca dos personagens. O dono do restaurante me indica falar com uma das mulheres da cooperativa. Na volta para a pousada tiro fotos pela vila, detalhes da arquitetura, das prateleiras da mercearia cheia de ultraprocessados, o pescador pintando um novo barco, outros varrendo as folhas da areia, um capricho quase excessivo.</p>
+          <p>No fim da tarde já estava marcada entrevista com a jessica, liderança comunitária: junto da filha recém-nascida, da mãe e da avó dela. quatro gerações de mulheres e fases muito diferentes do mesmo território para compartilhar.</p>
+          <p>Dormi às 22h com o som de uma chuva densa, preocupada com a possibilidade de gravações no dia seguinte. domingo de manhã, um novo dia cinza, e após o café saí a andar pela praia e registrar algumas informações.</p>
+          <p>Às 9h, a marca deixada pela maré em frente às casas dos turistas mostra a menor distância do mar até a porta das casas, os gravetos e lixos domésticos acumulados na areia indicam: 60 pés aonde o mar chegou em um dia de chuva. Naquele momento contei de novo até a água, 120 pés, um coladinho no outro.</p>
+          <p>No horizonte há um pescador jogando a rede de arrasto e, a cerca de cinco metros dele, um turista faz manobras de jetski enquanto conhecidos dele riem num barco próximo. Sigo andando para o trapiche.</p>
+          <p>Está garoando, um chuvisco gelado. Perto dos meus pés estão os botos e a curiosidade parece ser mútua. Ficam em uma dança de subir e descer na água. Brigam entre si, são duas duplas. A divisão do espaço marítimo entre eles é clara.</p>
+          <p>Encontro Mariana, que agora é apenas uma moradora formada em medicina, não mais a serviço do Estado. Ela me leva até a casa do Renato, liderança caiçara. Nossa entrevista foi um sucesso, com a Mariana também. Almoçamos juntas e me despedi dela para retornar a Paranaguá.</p>
+          <p>Os moradores me olham como se a pergunta de quem eu era e o que fazia por ali viesse à boca e voltasse para dentro. Um cachorro enorme de um pescador se aproxima, sente meu cheiro urbano e se afasta, não tinha nada do interesse dele.</p>
+          <p>Olho a bolsa mil vezes, com a certeza de estar com os cartões de memória. Não esqueci nada. Só o meu guarda-chuva, o que me fez pegar um temporal de lavar a alma no centro histórico de Paranaguá. Na rodoviária me chacoalhava como um cão molhado.</p>
+          <p>Domingo à noite, de volta à minha terra-mãe, fui recebida com granizo em Curitiba, no “bem-vinda de volta” mais agressivo que já recebi.</p>
 
-          <!-- Imagem retangular desenho_peixes intercalando o texto -->
-          <div class="my-8 flex justify-center rounded-2xl bg-white p-6 shadow-sm">
-            <img src="./src/diario/desenho_peixes.png" alt="" aria-hidden="true" loading="lazy" class="h-32 w-full max-w-md object-contain" />
+          <!-- Imagem retangular intercalando o texto -->
+          <div class="reveal my-10 flex justify-center">
+            <img src="./src/diario/desenho_peixes.png" alt="" aria-hidden="true" loading="lazy" class="h-24 w-full max-w-2xl object-contain sm:h-32" />
           </div>
 
-          <p>
-            Um ano depois do meu primeiro encontro com a vila, em setembro de 2025, muita coisa mudou. Agora, em setembro de
-            2026, as entrevistas com geógrafos, bióloga, advogada e ativistas estão finalizadas. Meu armazenamento já não dá conta de
-            tanto material. Uma das maiores ironias da vida moderna: até as nuvens têm limite.
-          </p>
-          <p>
-            É novembro e, por conta do El Niño, Chuvitiba (apelido para os íntimos) ainda reproduz dias frios, enquanto me pergunto se
-            passarei o Natal de coberta e chocolate quente. Finalizo o podcast e as entrevistas em vídeo.
-          </p>
-          <p>
-            Essa pequena comunidade me levou muito além do jornalismo, atravessei a antropologia, a geografia e a biologia, entre
-            relatórios, conversas, aulas improvisadas com entrevistados e aprendizados com os próprios moradores sobre cultura,
-            burocracia, habitação e trabalho.
-          </p>
-          <p>
-            O que começou com uma viagem de barco e muitas perguntas se transformou em uma jornada de descobertas que ainda
-            estou tentando organizar em palavras, imagens e sons.
-          </p>
-          <p>
-            Espero que este diário desperte em você a mesma vontade que me trouxe até aqui: ver e ouvir atentamente a Vila das
-            Peças.
-          </p>
+          <p>Um ano depois do meu primeiro encontro com a vila, em setembro de 2025, muita coisa mudou. Agora, em setembro de 2026, as entrevistas com geógrafos, bióloga, advogada e ativistas estão finalizadas. Meu armazenamento já não dá conta de tanto material. Uma das maiores ironias da vida moderna: até as nuvens têm limite.</p>
+          <p>É novembro e, por conta do El niño, Chuvitiba (apelido para os íntimos) ainda reproduz dias frios. enquanto me pergunto se passarei o Natal de coberta e chocolate quente. Finalizo o podcast e as entrevistas em vídeo.</p>
+          <p>Essa pequena comunidade me levou muito além do jornalismo, atravessei a antropologia, a geografia e a biologia, entre relatórios, conversas, aulas improvisadas com entrevistados e aprendizados com os próprios moradores sobre cultura, burocracia, habitação e trabalho.</p>
+          <p>O que começou com uma viagem de barco e muitas perguntas se transformou em uma jornada de descobertas que ainda estou tentando organizar em palavras, imagens e sons.</p>
+          <p>Espero que este diário desperte em você a mesma vontade que me trouxe até aqui: ver e ouvir atentamente a Vila das Peças.</p>
 
-          <!-- Desenho da onda + Orelhão velho -->
-          <div class="pt-4 flex justify-center">
-            <img src="./src/diario/desenho_onda.png" alt="" aria-hidden="true" loading="lazy" class="h-24 w-auto object-contain" />
-          </div>
-
-          <figure class="reveal my-8 rounded-2xl bg-white p-5 shadow-sm">
-            <img src="./src/diario/orelhao_velho.png" alt="Orelhão sobrevivente na Vila das Peças" loading="lazy" class="max-h-[460px] w-full rounded-xl object-cover" />
-            <figcaption class="mt-3 text-left text-sm text-ink/75">
-              Orelhão sobrevivente ao fim de um império. Acredito que a empresa não vá até lá para retirá-lo. Foto: Vitória Smarci.
-            </figcaption>
+          <!-- Desenho da onda + orelhão -->
+          <figure class="diary-fig reveal">
+            <div class="grid grid-cols-2 items-center gap-3 sm:gap-5">
+              <div class="flex aspect-square w-full items-center justify-center rounded-xl bg-sand p-4">
+                <img src="./src/diario/desenho_onda.png" alt="" aria-hidden="true" loading="lazy" class="h-full w-full object-contain" />
+              </div>
+              <button type="button" class="lb-trigger block overflow-hidden rounded-xl" data-src="./src/diario/orelhao_velho.png" data-cap="Orelhão sobrevivente ao fim de um império. Acredito que a empresa não vá até lá para retirá-lo. Foto; Vitória Smarci." data-group="diario" aria-label="Ampliar foto do orelhão">
+                <img src="./src/diario/orelhao_velho.png" alt="Orelhão antigo ainda de pé na Vila das Peças" loading="lazy" class="aspect-square w-full object-cover transition-transform duration-500 hover:scale-105" />
+              </button>
+            </div>
+            <figcaption>Orelhão sobrevivente ao fim de um império. Acredito que a empresa não vá até lá para retirá-lo. Foto; Vitória Smarci.</figcaption>
           </figure>
         </div>
       </div>
@@ -751,24 +505,22 @@
         <p><a href="tel:+5541988091058" class="hover:text-white">41 98809-1058</a></p>
       </div>
 
-      <div class="md:text-right">
-        <span class="block text-[11px] uppercase tracking-widest text-white/60">Desenvolvido por</span>
-        <span class="font-extrabold tracking-widest text-white">CAMUTZE SOLUTIONS</span>
-        <div class="mt-3">
-          <a href="#topo" class="btn-ghost inline-block text-xs">Voltar ao topo ↑</a>
-        </div>
+      <div class="flex flex-col items-center md:items-end">
+        <span class="block text-[11px] uppercase tracking-widest text-white/60">desenvolvido por</span>
+        <img src="./src/camutze_icon.png" alt="Camutze Solutions" loading="lazy" class="mt-2 h-10 w-auto object-contain" />
+        <a href="#topo" class="btn-ghost mt-4 inline-block text-xs">Voltar ao topo ↑</a>
       </div>
     </div>
   </footer>
 
   <!-- ===================== LIGHTBOX (ampliar fotos) ===================== -->
   <div id="lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/90 p-4" role="dialog" aria-modal="true" aria-label="Foto ampliada">
-    <button id="lbClose" type="button" class="absolute right-5 top-5 text-4xl leading-none text-white" aria-label="Fechar">×</button>
-    <button id="lbPrev" type="button" class="hidden absolute left-4 top-1/2 -translate-y-1/2 rounded-full bg-white/15 px-3.5 py-2 text-2xl text-white hover:bg-white/30" aria-label="Foto anterior">‹</button>
-    <button id="lbNext" type="button" class="hidden absolute right-4 top-1/2 -translate-y-1/2 rounded-full bg-white/15 px-3.5 py-2 text-2xl text-white hover:bg-white/30" aria-label="Próxima foto">›</button>
-    <figure class="max-h-full max-w-4xl">
-      <img id="lbImg" src="" alt="" class="max-h-[80vh] w-full rounded-lg object-contain" />
-      <figcaption id="lbCap" class="mt-3 text-center text-sm text-white/80"></figcaption>
+    <button id="lbClose" type="button" class="absolute right-5 top-4 z-10 text-4xl leading-none text-white hover:text-amber" aria-label="Fechar">×</button>
+    <button id="lbPrev" type="button" class="lb-nav left-3 sm:left-5" aria-label="Foto anterior">‹</button>
+    <button id="lbNext" type="button" class="lb-nav right-3 sm:right-5" aria-label="Próxima foto">›</button>
+    <figure class="flex max-h-full w-full max-w-5xl flex-col items-center">
+      <img id="lbImg" src="" alt="" class="max-h-[80vh] w-auto max-w-full rounded-lg object-contain" />
+      <figcaption id="lbCap" class="mt-3 hidden max-w-3xl text-center text-sm text-white/85"></figcaption>
     </figure>
   </div>
 
