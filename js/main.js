@@ -33,7 +33,7 @@ const MORADORES = [
   {
     yt: 'zTQjd9CEktc',
     titulo: 'Entrevista com Mariana Balduzzi',
-    texto: 'Mariana, médica e moradora da Vila das Peças, comaprtilha sobre a realidade da saúde em comunidades isoladas. Trabalhava no atendimento de 15 comunidades caiçaras. Conta que cuidar da saúde nesses lugares, compreendendo o estilo de vida e as dificuldades do território. Destaca o aprendizado diário e a troca com a comunidade e diz sua visão para o futuro da comunidade.'
+    texto: 'Mariana, médica e moradora da Vila das Peças, comapartilha sobre a realidade da saúde em comunidades isoladas. Trabalhava no atendimento de 15 comunidades caiçaras. Conta que cuidar da saúde nesses lugares, compreendendo o estilo de vida e as dificuldades do território. Destaca o aprendizado diário e a troca com a comunidade e diz sua visão para o futuro da comunidade.'
   },
   {
     yt: 'RhN_nXXDHvw',
@@ -48,7 +48,7 @@ const PODCASTS = [
     spotify: '5hqjtqMHMFPokijffcoosE',
     url: 'https://open.spotify.com/episode/5hqjtqMHMFPokijffcoosE?si=m0iFgGYIRbev7DXct6RKfg',
     titulo: 'A história antes do descobrimento',
-    texto: 'No episódio de abertura te apresento a história de sugirmento da região, entre as 57 ilhas que compõem o litoral paranaese, até chegar à Ilha das Peças.'
+    texto: 'No episódio de abertura apresento a história de sugirmento da região, entre as 57 ilhas que compõem o litoral paranaese, até chegar à Ilha das Peças.'
   },
   {
     spotify: '3NkjeZ7gUK1BFl9ZszSSZX',
