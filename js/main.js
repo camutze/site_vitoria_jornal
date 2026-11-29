@@ -33,7 +33,7 @@ const MORADORES = [
   {
     yt: 'zTQjd9CEktc',
     titulo: 'Entrevista com Mariana Balduzzi',
-    texto: 'Mariana, médica e moradora da Vila das Peças, comapartilha sobre a realidade da saúde em comunidades isoladas. Trabalhava no atendimento de 15 comunidades caiçaras. Conta que cuidar da saúde nesses lugares, compreendendo o estilo de vida e as dificuldades do território. Destaca o aprendizado diário e a troca com a comunidade e diz sua visão para o futuro da comunidade.'
+    texto: 'Mariana, médica e moradora da Vila das Peças, compartilha sobre a realidade da saúde em comunidades isoladas. Trabalhava no atendimento de 15 comunidades caiçaras. Conta como é cuidar da saúde nesses lugares, compreendendo o estilo de vida e as dificuldades do território. Destaca o aprendizado diário, a troca com os moradores e sua visão para o futuro da comunidade.'
   },
   {
     yt: 'RhN_nXXDHvw',
@@ -78,18 +78,18 @@ const PODCASTS = [
 
 // Carrossel "Conheça a comunidade e a sua cultura" (./src/carrossel/)
 const CAROUSEL_SLIDES = [
-  { src: './src/carrossel/foto_1.jpg',  legenda: 'Cemitério da Ilha das Peças. Autoria da foto: Daniel Chapaval' },
+  { src: './src/carrossel/foto_1.jpg',  legenda: 'Cemitério da Ilha das Peças. Foto: Daniel Chapaval' },
   { src: './src/carrossel/foto_2.jpg',  legenda: 'Letreiro turístico na Cooperativa, em frente ao trapiche.' },
-  { src: './src/carrossel/foto_3.jpg',  legenda: 'Autoria da foto: Vitória Smarci' },
-  { src: './src/carrossel/foto_4.jpg',  legenda: 'Pescadores observam o mar. Autoria da foto: Daniel Chapaval' },
-  { src: './src/carrossel/foto_5.jpg',  legenda: 'Renato Caiçara mostrando a torre do Mato da Ilha que fazia parte de um antigo sistema de controle e vigilância da navegação na baía de Paranaguá.Autoria da foto: Daniel Chapaval' },
-  { src: './src/carrossel/foto_6.jpg',  legenda: 'Autoria da foto: Vitória Smarci' },
-  { src: './src/carrossel/foto_7.jpg',  legenda: 'Campo de futebol da Vila. Autoria da foto: Vitória Smarci' },
-  { src: './src/carrossel/foto_8.jpg',  legenda: 'Jessica Ritta e sua família. Autoria da foto: Vitória Smarci' },
-  { src: './src/carrossel/foto_9.jpg',  legenda: 'Pescador pintando o novo barco. Autoria da foto: Vitória Smarci' },
-  { src: './src/carrossel/foto_10.jpg', legenda: 'Comércio local. Autoria da foto: Vitória Smarci' },
-  { src: './src/carrossel/foto_11.jpg', legenda: 'Integrantes da cooperativa de mulheres. Autoria da foto: Vitória Smarci' },
-  { src: './src/carrossel/foto_12.jpg', legenda: 'Aparição da baleia que visita a Ilha. Autoria da foto: Daniel Chapaval' }
+  { src: './src/carrossel/foto_3.jpg',  legenda: 'Foto: Vitória Smarci' },
+  { src: './src/carrossel/foto_4.jpg',  legenda: 'Pescadores observam o mar. Foto: Daniel Chapaval' },
+  { src: './src/carrossel/foto_5.jpg',  legenda: 'Renato Caiçara mostrando a torre do Mato da Ilha que fazia parte de um antigo sistema de controle e vigilância da navegação na baía de Paranaguá. Foto: Daniel Chapaval' },
+  { src: './src/carrossel/foto_6.jpg',  legenda: 'Foto: Vitória Smarci' },
+  { src: './src/carrossel/foto_7.jpg',  legenda: 'Campo de futebol da Vila. Foto: Vitória Smarci' },
+  { src: './src/carrossel/foto_8.jpg',  legenda: 'Jessica Ritta e sua família. Foto: Vitória Smarci' },
+  { src: './src/carrossel/foto_9.jpg',  legenda: 'Pescador pintando o novo barco. Foto: Vitória Smarci' },
+  { src: './src/carrossel/foto_10.jpg', legenda: 'Comércio local. Foto: Vitória Smarci' },
+  { src: './src/carrossel/foto_11.jpg', legenda: 'Integrantes da cooperativa de mulheres. Foto: Vitória Smarci' },
+  { src: './src/carrossel/foto_12.jpg', legenda: 'Aparição da baleia que visita a Ilha. Foto: Daniel Chapaval' }
 ];
 
 // Galeria de fotos (./src/galeria/) — SOMENTE AS FOTOS, SEM LEGENDAS
