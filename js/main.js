@@ -78,32 +78,32 @@ const PODCASTS = [
 
 // Carrossel "Conheça a comunidade e a sua cultura" (./src/carrossel/)
 const CAROUSEL_SLIDES = [
-  { src: './src/carrossel/foto_1.jpg',  legenda: 'Cemitério da Ilha das Peças. Foto: Daniel Chapaval' },
-  { src: './src/carrossel/foto_2.jpg',  legenda: 'Letreiro turístico na Cooperativa, em frente ao trapiche.' },
-  { src: './src/carrossel/foto_3.jpg',  legenda: 'Foto: Vitória Smarci', alt: 'Quiosque Maré Alta, de madeira pintada de azul, com uma rede de pesca e uma cadeira de plástico na areia em frente' },
-  { src: './src/carrossel/foto_4.jpg',  legenda: 'Pescadores observam o mar. Foto: Daniel Chapaval' },
-  { src: './src/carrossel/foto_5.jpg',  legenda: 'Renato Caiçara mostrando a torre do Mato da Ilha que fazia parte de um antigo sistema de controle e vigilância da navegação na baía de Paranaguá. Foto: Daniel Chapaval' },
-  { src: './src/carrossel/foto_6.jpg',  legenda: 'Foto: Vitória Smarci', alt: 'Placa de madeira com setas indicando destinos como Ilha das Peças, Superagui e Paranaguá, em meio à vegetação' },
-  { src: './src/carrossel/foto_7.jpg',  legenda: 'Campo de futebol da Vila. Foto: Vitória Smarci' },
-  { src: './src/carrossel/foto_8.jpg',  legenda: 'Jessica Ritta e sua família. Foto: Vitória Smarci' },
-  { src: './src/carrossel/foto_9.jpg',  legenda: 'Pescador pintando o novo barco. Foto: Vitória Smarci' },
-  { src: './src/carrossel/foto_10.jpg', legenda: 'Comércio local. Foto: Vitória Smarci' },
-  { src: './src/carrossel/foto_11.jpg', legenda: 'Integrantes da cooperativa de mulheres. Foto: Vitória Smarci' },
-  { src: './src/carrossel/foto_12.jpg', legenda: 'Aparição da baleia que visita a Ilha. Foto: Daniel Chapaval' }
+  { src: './src/carrossel/foto_1.webp',  legenda: 'Cemitério da Ilha das Peças. Foto: Daniel Chapaval' },
+  { src: './src/carrossel/foto_2.webp',  legenda: 'Letreiro turístico na Cooperativa, em frente ao trapiche.' },
+  { src: './src/carrossel/foto_3.webp',  legenda: 'Foto: Vitória Smarci', alt: 'Quiosque Maré Alta, de madeira pintada de azul, com uma rede de pesca e uma cadeira de plástico na areia em frente' },
+  { src: './src/carrossel/foto_4.webp',  legenda: 'Pescadores observam o mar. Foto: Daniel Chapaval' },
+  { src: './src/carrossel/foto_5.webp',  legenda: 'Renato Caiçara mostrando a torre do Mato da Ilha que fazia parte de um antigo sistema de controle e vigilância da navegação na baía de Paranaguá. Foto: Daniel Chapaval' },
+  { src: './src/carrossel/foto_6.webp',  legenda: 'Foto: Vitória Smarci', alt: 'Placa de madeira com setas indicando destinos como Ilha das Peças, Superagui e Paranaguá, em meio à vegetação' },
+  { src: './src/carrossel/foto_7.webp',  legenda: 'Campo de futebol da Vila. Foto: Vitória Smarci' },
+  { src: './src/carrossel/foto_8.webp',  legenda: 'Jessica Ritta e sua família. Foto: Vitória Smarci' },
+  { src: './src/carrossel/foto_9.webp',  legenda: 'Pescador pintando o novo barco. Foto: Vitória Smarci' },
+  { src: './src/carrossel/foto_10.webp', legenda: 'Comércio local. Foto: Vitória Smarci' },
+  { src: './src/carrossel/foto_11.webp', legenda: 'Integrantes da cooperativa de mulheres. Foto: Vitória Smarci' },
+  { src: './src/carrossel/foto_12.webp', legenda: 'Aparição da baleia que visita a Ilha. Foto: Daniel Chapaval' }
 ];
 
 // Galeria de fotos (./src/galeria/) — SOMENTE AS FOTOS, SEM LEGENDAS
 const GALERIA_FOTOS = [
-  'foto_2.jpg', 'foto_3.jpg', 'foto_4.jpg', 'foto_6.jpg', 'foto_8.jpg', 'foto_8(1).jpg', 'foto_9.jpg',
-  'foto_10.jpg', 'foto_11.jpg', 'foto_12.jpg', 'foto_13.jpg', 'foto_14.jpg', 'foto_16.jpg', 'foto_17.jpg',
-  'foto_18.jpg', 'foto_19.jpg', 'foto_22.jpg', 'foto_23.jpg', 'foto_24.jpg', 'foto_25.jpg', 'foto_26.jpg',
-  'foto_27.jpg', 'foto_28.jpg', 'foto_30.jpg', 'foto_31.jpg', 'foto_32.jpg', 'foto_33.jpg', 'foto_34.jpg',
-  'foto_37.jpg', 'foto_40.jpg', 'foto_42.jpg', 'foto_43.jpg', 'foto_44.jpg', 'foto_45.jpg', 'foto_46.jpg',
-  'foto_47.jpg', 'foto_48.jpg', 'foto_51.jpg', 'foto_53.jpg', 'foto_54.jpg', 'foto_55.jpg', 'foto_56.jpg',
-  'foto_57.jpg', 'foto_58.jpg', 'foto_59.jpg', 'foto_60.jpg', 'foto_61.jpg', 'foto_62.jpg', 'foto_63.jpg',
-  'foto_64.jpg', 'foto_65.jpg', 'foto_66.jpg', 'foto_67.jpg', 'foto_68.jpg', 'foto_69.jpg', 'foto_70.jpg',
-  'foto_71.jpg', 'foto_72.jpg', 'foto_73.jpg', 'foto_74.jpg', 'foto_75.jpg', 'foto_76.jpg', 'foto_77.jpg',
-  'foto_78.jpg', 'foto_79.jpg'
+  'foto_2.webp', 'foto_3.webp', 'foto_4.webp', 'foto_6.webp', 'foto_8.webp', 'foto_8(1).webp', 'foto_9.webp',
+  'foto_10.webp', 'foto_11.webp', 'foto_12.webp', 'foto_13.webp', 'foto_14.webp', 'foto_16.webp', 'foto_17.webp',
+  'foto_18.webp', 'foto_19.webp', 'foto_22.webp', 'foto_23.webp', 'foto_24.webp', 'foto_25.webp', 'foto_26.webp',
+  'foto_27.webp', 'foto_28.webp', 'foto_30.webp', 'foto_31.webp', 'foto_32.webp', 'foto_33.webp', 'foto_34.webp',
+  'foto_37.webp', 'foto_40.webp', 'foto_42.webp', 'foto_43.webp', 'foto_44.webp', 'foto_45.webp', 'foto_46.webp',
+  'foto_47.webp', 'foto_48.webp', 'foto_51.webp', 'foto_53.webp', 'foto_54.webp', 'foto_55.webp', 'foto_56.webp',
+  'foto_57.webp', 'foto_58.webp', 'foto_59.webp', 'foto_60.webp', 'foto_61.webp', 'foto_62.webp', 'foto_63.webp',
+  'foto_64.webp', 'foto_65.webp', 'foto_66.webp', 'foto_67.webp', 'foto_68.webp', 'foto_69.webp', 'foto_70.webp',
+  'foto_71.webp', 'foto_72.webp', 'foto_73.webp', 'foto_74.webp', 'foto_75.webp', 'foto_76.webp', 'foto_77.webp',
+  'foto_78.webp', 'foto_79.webp'
 ].map(nome => './src/galeria/' + nome);
 
 // Quantas fotos aparecem na prévia da galeria na página inicial
