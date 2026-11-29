@@ -80,10 +80,10 @@ const PODCASTS = [
 const CAROUSEL_SLIDES = [
   { src: './src/carrossel/foto_1.jpg',  legenda: 'Cemitério da Ilha das Peças. Foto: Daniel Chapaval' },
   { src: './src/carrossel/foto_2.jpg',  legenda: 'Letreiro turístico na Cooperativa, em frente ao trapiche.' },
-  { src: './src/carrossel/foto_3.jpg',  legenda: 'Foto: Vitória Smarci' },
+  { src: './src/carrossel/foto_3.jpg',  legenda: 'Foto: Vitória Smarci', alt: 'Quiosque Maré Alta, de madeira pintada de azul, com uma rede de pesca e uma cadeira de plástico na areia em frente' },
   { src: './src/carrossel/foto_4.jpg',  legenda: 'Pescadores observam o mar. Foto: Daniel Chapaval' },
   { src: './src/carrossel/foto_5.jpg',  legenda: 'Renato Caiçara mostrando a torre do Mato da Ilha que fazia parte de um antigo sistema de controle e vigilância da navegação na baía de Paranaguá. Foto: Daniel Chapaval' },
-  { src: './src/carrossel/foto_6.jpg',  legenda: 'Foto: Vitória Smarci' },
+  { src: './src/carrossel/foto_6.jpg',  legenda: 'Foto: Vitória Smarci', alt: 'Placa de madeira com setas indicando destinos como Ilha das Peças, Superagui e Paranaguá, em meio à vegetação' },
   { src: './src/carrossel/foto_7.jpg',  legenda: 'Campo de futebol da Vila. Foto: Vitória Smarci' },
   { src: './src/carrossel/foto_8.jpg',  legenda: 'Jessica Ritta e sua família. Foto: Vitória Smarci' },
   { src: './src/carrossel/foto_9.jpg',  legenda: 'Pescador pintando o novo barco. Foto: Vitória Smarci' },
@@ -221,7 +221,7 @@ if (track && panel) {
     void panel.offsetWidth; // reinicia a animação do painel
     panel.innerHTML = `<p class="text-sm font-bold uppercase tracking-widest text-amber-dark">${esc(t.ano)}</p>
       <p class="mt-2 text-lg font-semibold leading-snug text-forest">${esc(t.texto)}</p>
-      <p class="mt-3 text-xs text-ink/50">${current + 1} / ${TIMELINE.length}</p>`;
+      <p class="mt-3 text-xs text-ink/50"><span aria-hidden="true">${current + 1} / ${TIMELINE.length}</span><span class="sr-only">Ponto ${current + 1} de ${TIMELINE.length}</span></p>`;
     panel.classList.add('is-in');
     if (scroll) {
       const el = track.children[current];
@@ -234,6 +234,7 @@ if (track && panel) {
     el.type = 'button';
     el.className = 'tl-item';
     el.setAttribute('role', 'tab');
+    el.setAttribute('aria-controls', 'timelinePanel');
     el.setAttribute('aria-label', `${t.ano}: ${t.texto}`);
     el.innerHTML = `<span class="tl-dot" aria-hidden="true"></span><span class="tl-year">${esc(t.ano)}</span><span class="tl-title">${esc(t.texto)}</span>`;
     el.addEventListener('click', () => showTimeline(i));
@@ -241,6 +242,8 @@ if (track && panel) {
     el.addEventListener('keydown', e => {
       if (e.key === 'ArrowRight') { e.preventDefault(); showTimeline(current + 1); track.children[current].focus(); }
       if (e.key === 'ArrowLeft')  { e.preventDefault(); showTimeline(current - 1); track.children[current].focus(); }
+      if (e.key === 'Home')       { e.preventDefault(); showTimeline(0); track.children[current].focus(); }
+      if (e.key === 'End')        { e.preventDefault(); showTimeline(TIMELINE.length - 1); track.children[current].focus(); }
     });
     track.appendChild(el);
   });
@@ -257,10 +260,12 @@ const carousel = $('#carousel');
 if (carousel) {
   const dots = $('#carDots');
   CAROUSEL_SLIDES.forEach((slide, idx) => {
+    // Texto alternativo: descrição da foto, sem o crédito do fotógrafo
+    const alt = slide.alt || slide.legenda.replace(/\s*Foto:.*$/, '').replace(/\.$/, '');
     carousel.insertAdjacentHTML('beforeend', `
       <figure class="car-slide" aria-roledescription="slide" aria-label="${idx + 1} de ${CAROUSEL_SLIDES.length}">
-        <button type="button" class="lb-trigger block w-full overflow-hidden" data-src="${slide.src}" data-cap="${esc(slide.legenda)}" data-group="carrossel" aria-label="Ampliar foto ${idx + 1}">
-          <img src="${slide.src}" alt="${esc(slide.legenda)}" class="aspect-[4/3] w-full object-cover" loading="${idx < 3 ? 'eager' : 'lazy'}" />
+        <button type="button" class="lb-trigger block w-full overflow-hidden" data-src="${slide.src}" data-cap="${esc(slide.legenda)}" data-group="carrossel" aria-label="Ampliar foto ${idx + 1} de ${CAROUSEL_SLIDES.length}: ${esc(alt)}">
+          <img src="${slide.src}" alt="${esc(alt)}" class="aspect-[4/3] w-full object-cover" loading="${idx < 3 ? 'eager' : 'lazy'}" />
         </button>
         <figcaption class="p-4 text-xs leading-relaxed text-ink/85 sm:text-sm">${esc(slide.legenda)}</figcaption>
       </figure>`);
@@ -289,8 +294,24 @@ if (carousel) {
   const updateDots = () => {
     if (!dots) return;
     const i = Math.round(carousel.scrollLeft / step());
-    Array.from(dots.children).forEach((d, idx) => d.classList.toggle('active', idx === Math.min(i, CAROUSEL_SLIDES.length - 1)));
+    Array.from(dots.children).forEach((d, idx) => {
+      const on = idx === Math.min(i, CAROUSEL_SLIDES.length - 1);
+      d.classList.toggle('active', on);
+      if (on) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+    });
   };
+
+  // Teclado: ← → passam de uma foto para outra (o foco acompanha)
+  carousel.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const btns = $$('.lb-trigger', carousel);
+    const i = btns.indexOf(document.activeElement);
+    if (i < 0) return;
+    e.preventDefault();
+    const n = (i + (e.key === 'ArrowRight' ? 1 : -1) + btns.length) % btns.length;
+    btns[n].focus({ preventScroll: true });
+    goTo(n);
+  });
   carousel.addEventListener('scroll', () => requestAnimationFrame(updateDots), { passive: true });
   updateDots();
 
@@ -323,7 +344,7 @@ if (moradoresList) {
         <div class="space-y-3">
           <h3 class="text-sm font-bold uppercase tracking-wide text-forest">${esc(m.titulo)}</h3>
           <p class="text-left leading-relaxed text-ink/85 sm:text-justify hyphens-auto">${esc(m.texto)}</p>
-          <a href="https://youtu.be/${m.yt}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-amber-dark hover:underline">Assistir no YouTube ↗</a>
+          <a href="https://youtu.be/${m.yt}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-amber-dark hover:underline">Assistir no YouTube <span aria-hidden="true">↗</span><span class="sr-only"> (abre em nova aba)</span></a>
         </div>
       </article>`);
   });
@@ -336,8 +357,9 @@ if (podcastList) {
       <article class="reveal rounded-2xl bg-white/5 p-5 ring-1 ring-white/15 sm:p-6">
         <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
           <span class="text-xs font-bold uppercase tracking-widest text-amber">Episódio ${i + 1}</span>
-          <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="text-xs text-white/80 hover:text-amber hover:underline">Abrir no Spotify ↗</a>
+          <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="text-xs text-white/80 hover:text-amber hover:underline">Abrir no Spotify <span aria-hidden="true">↗</span><span class="sr-only"> (abre em nova aba)</span></a>
         </div>
+        <h3 class="sr-only">Episódio ${i + 1}: ${esc(p.titulo)}</h3>
         ${spotifyEmbed(p.spotify, p.titulo)}
         <p class="mt-4 text-center text-sm leading-relaxed text-white/90">${esc(p.texto)}</p>
       </article>`);
@@ -349,8 +371,8 @@ if (podcastList) {
 
 const galCard = (src, idx) => `
   <div class="gal-card reveal">
-    <button type="button" class="lb-trigger block w-full" data-src="${src}" data-group="galeria" aria-label="Ampliar foto ${idx + 1}">
-      <img src="${src}" alt="Fotografia da Vila das Peças" loading="lazy" />
+    <button type="button" class="lb-trigger block w-full" data-src="${src}" data-group="galeria" aria-label="Ampliar foto ${idx + 1} de ${GALERIA_FOTOS.length} da galeria">
+      <img src="${src}" alt="Fotografia ${idx + 1} de ${GALERIA_FOTOS.length} da Vila das Peças" loading="lazy" />
     </button>
   </div>`;
 
@@ -359,6 +381,16 @@ if (galeriaPreview) GALERIA_FOTOS.slice(0, GALERIA_PREVIA_QTD).forEach((src, i) 
 
 const galeriaGrid = $('#galeriaGrid');
 if (galeriaGrid) GALERIA_FOTOS.forEach((src, i) => galeriaGrid.insertAdjacentHTML('beforeend', galCard(src, i)));
+
+// Teclado: ← → movem o foco entre as fotos da galeria
+[galeriaPreview, galeriaGrid].forEach(grid => grid?.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  const btns = $$('.lb-trigger', grid);
+  const i = btns.indexOf(document.activeElement);
+  if (i < 0) return;
+  e.preventDefault();
+  btns[(i + (e.key === 'ArrowRight' ? 1 : -1) + btns.length) % btns.length].focus();
+}));
 
 
 /* ====================== LIGHTBOX ====================== */
@@ -453,6 +485,8 @@ if (lb) {
 $$('[data-count]').forEach(el => {
   const target = Number(el.dataset.count);
   if (reduceMotion) return;
+  el.setAttribute('aria-hidden', 'true');
+  el.insertAdjacentHTML('afterend', `<span class="sr-only">${target}</span>`);
   el.textContent = '0';
   const io = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
@@ -484,3 +518,93 @@ if ('IntersectionObserver' in window && !reduceMotion) {
 } else {
   $$('.reveal, .reveal-left').forEach(el => el.classList.add('is-visible'));
 }
+
+
+/* ====================== VÍDEO DE CAPA ====================== */
+// Sem som e sem autoplay no HTML: só começa sozinho se o sistema não pedir
+// "reduzir movimento".
+
+const heroVideo = $('#heroVideo');
+if (heroVideo && !reduceMotion) heroVideo.play().catch(() => {});
+
+
+/* ====================== BARRA DE ACESSIBILIDADE ====================== */
+// Botão flutuante discreto (canto inferior esquerdo) com:
+// tamanho do texto (A− / A / A+) e alto contraste.
+// As preferências ficam salvas no navegador de quem lê.
+
+(() => {
+  const store = {
+    get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* sem armazenamento */ } }
+  };
+
+  const FONT_STEPS = [87.5, 100, 112.5, 125, 137.5, 150]; // % do tamanho base (1rem)
+  let fontIdx = FONT_STEPS.indexOf(Number(store.get('a11y-font')));
+  if (fontIdx < 0) fontIdx = 1;
+  let highContrast = store.get('a11y-contrast') === '1';
+
+  const bar = document.createElement('div');
+  bar.className = 'a11y';
+  bar.innerHTML = `
+    <button type="button" class="a11y-toggle" aria-expanded="false" aria-controls="a11yPanel" aria-label="Opções de acessibilidade">
+      <svg viewBox="0 0 24 24" class="h-6 w-6" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M20 8.5l-5.5 1V21h-2v-5h-1v5h-2V9.5L4 8.5l.4-2c2.4.5 5 .8 7.6.8s5.2-.3 7.6-.8l.4 2z"/></svg>
+    </button>
+    <div id="a11yPanel" class="a11y-panel" role="group" aria-labelledby="a11yTitle" hidden>
+      <p id="a11yTitle" class="a11y-title">Acessibilidade</p>
+      <div class="a11y-row" role="group" aria-label="Tamanho do texto">
+        <button type="button" data-a11y="font-down" aria-label="Diminuir tamanho do texto">A−</button>
+        <button type="button" data-a11y="font-reset" aria-label="Tamanho do texto padrão">A</button>
+        <button type="button" data-a11y="font-up" aria-label="Aumentar tamanho do texto">A+</button>
+      </div>
+      <button type="button" data-a11y="contrast" class="a11y-wide" aria-pressed="false">Alto contraste</button>
+      <p class="a11y-status sr-only" aria-live="polite"></p>
+    </div>`;
+  // Logo depois do "pular para o conteúdo": fica no início da ordem de tabulação
+  const skip = $('.skip-link');
+  document.body.insertBefore(bar, skip ? skip.nextSibling : document.body.firstChild);
+
+  const toggle = $('.a11y-toggle', bar);
+  const panelEl = $('.a11y-panel', bar);
+  const status = $('.a11y-status', bar);
+  const btn = (name) => $(`[data-a11y="${name}"]`, bar);
+  const announce = (msg) => { status.textContent = ''; setTimeout(() => { status.textContent = msg; }, 50); };
+
+  // Abrir / fechar o painel
+  const setOpen = (open, returnFocus = false) => {
+    panelEl.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open) $('button:not(:disabled)', panelEl)?.focus();
+    else if (returnFocus) toggle.focus();
+  };
+  toggle.addEventListener('click', () => setOpen(panelEl.hidden));
+  bar.addEventListener('keydown', e => { if (e.key === 'Escape' && !panelEl.hidden) { e.stopPropagation(); setOpen(false, true); } });
+  document.addEventListener('click', e => { if (!panelEl.hidden && !bar.contains(e.target)) setOpen(false); });
+
+  // Tamanho do texto
+  const applyFont = (say) => {
+    const pct = FONT_STEPS[fontIdx];
+    document.documentElement.style.fontSize = pct === 100 ? '' : pct + '%';
+    btn('font-down').disabled = fontIdx === 0;
+    btn('font-up').disabled = fontIdx === FONT_STEPS.length - 1;
+    if (!say) return; // carregamento inicial: só aplica, sem regravar
+    store.set('a11y-font', String(pct));
+    announce(`Tamanho do texto: ${Math.round(pct)}%`);
+  };
+  btn('font-down').addEventListener('click', () => { fontIdx = Math.max(0, fontIdx - 1); applyFont(true); });
+  btn('font-up').addEventListener('click', () => { fontIdx = Math.min(FONT_STEPS.length - 1, fontIdx + 1); applyFont(true); });
+  btn('font-reset').addEventListener('click', () => { fontIdx = 1; applyFont(true); });
+
+  // Alto contraste
+  const applyContrast = (say) => {
+    document.body.classList.toggle('high-contrast', highContrast);
+    btn('contrast').setAttribute('aria-pressed', String(highContrast));
+    if (!say) return;
+    store.set('a11y-contrast', highContrast ? '1' : '0');
+    announce(highContrast ? 'Alto contraste ativado' : 'Alto contraste desativado');
+  };
+  btn('contrast').addEventListener('click', () => { highContrast = !highContrast; applyContrast(true); });
+
+  applyFont(false);
+  applyContrast(false);
+})();

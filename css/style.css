@@ -119,7 +119,27 @@ img { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .reveal, .reveal-left { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .scroll-smooth { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; transition-delay: 0s !important;
+  }
+}
+
+/* ---------- Impressão ---------- */
+@media print {
+  .reveal, .reveal-left { opacity: 1 !important; transform: none !important; transition: none !important; }
+  *, *::before, *::after { animation: none !important; }
+  /* Controles interativos não fazem sentido no papel */
+  .skip-link, #header, .a11y, #lightbox, .tl-arrow, .car-arrow, #carDots,
+  .btn-ghost, .btn-primary, .btn-spotify, #topo video, #topo a[href="#reportagem"] { display: none !important; }
+  /* Linha do tempo e carrossel: mostram todos os itens em vez de rolar */
+  #timelineTrack, #carousel { flex-wrap: wrap !important; overflow: visible !important; }
+  .car-slide { flex-basis: 30% !important; break-inside: avoid; }
+  #topo { min-height: auto !important; background: #fff; }
+  #topo .text-white, #topo .text-white\/85, #topo .text-white\/95 { color: #000 !important; }
+  .text-link::after { content: " (" attr(href) ")"; font-size: .8em; font-weight: 400; word-break: break-all; }
+  figure, blockquote, img { break-inside: avoid; }
 }
 
 /* ---------- Cards de números ---------- */
@@ -225,7 +245,81 @@ img { max-width: 100%; }
 @media (min-width: 640px) { .diary-fig { padding: 1.25rem; } }
 
 /* ---------- Foco acessível ---------- */
-a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 3px solid #E8A94B; outline-offset: 3px; border-radius: 4px; }
+/* Contorno âmbar + anel verde-escuro: visível tanto em fundo claro quanto escuro */
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: 3px solid #E8A94B; outline-offset: 3px;
+  box-shadow: 0 0 0 6px #14400F;
+}
+/* O <main> recebe foco pelo "pular para o conteúdo", mas não precisa de contorno */
+main:focus, main:focus-visible { outline: none; box-shadow: none; }
+
+/* Conteúdo só para leitores de tela */
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* ---------- Barra de acessibilidade ---------- */
+.a11y { position: fixed; left: 16px; bottom: 16px; z-index: 55; font-family: 'Montserrat', ui-sans-serif, system-ui, sans-serif; }
+.a11y-toggle {
+  display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 999px;
+  background: #14400F; color: #fff; border: 2px solid rgba(255,255,255,.7); box-shadow: 0 6px 16px rgba(0,0,0,.25);
+  opacity: .8; transition: opacity .25s ease, background .25s ease;
+}
+.a11y-toggle:hover, .a11y-toggle:focus-visible, .a11y-toggle[aria-expanded="true"] { opacity: 1; }
+.a11y-toggle:hover { background: #1f5c17; }
+.a11y-panel {
+  position: absolute; left: 0; bottom: 56px; width: 232px; padding: 14px; border-radius: 16px;
+  background: #fff; color: #1D2A1C; box-shadow: 0 16px 40px rgba(0,0,0,.25); border: 1px solid rgba(20,64,15,.15);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.a11y-panel[hidden] { display: none; }
+.a11y-title { margin: 0 0 2px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #14400F; }
+.a11y-row { display: flex; gap: 6px; }
+.a11y-panel button {
+  flex: 1; min-height: 40px; padding: 6px 10px; border-radius: 10px; font-size: 14px; font-weight: 700;
+  color: #14400F; background: #F6F1E7; border: 1px solid rgba(20,64,15,.25); transition: background .2s ease, color .2s ease;
+}
+.a11y-panel button.a11y-wide { flex: 1 1 auto; }
+.a11y-panel button:hover:not(:disabled) { background: #14400F; color: #fff; }
+.a11y-panel button[aria-pressed="true"] { background: #14400F; color: #fff; }
+.a11y-panel button:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ---------- Modo alto contraste (fundo preto, texto branco, links amarelos) ---------- */
+body.high-contrast { background: #000 !important; color: #fff !important; }
+body.high-contrast :where(*:not(svg, path, circle, img, video, iframe)) {
+  background-color: transparent !important; color: #fff !important; border-color: #fff !important;
+  text-shadow: none !important; box-shadow: none !important;
+}
+/* Faixas que precisam de fundo sólido */
+body.high-contrast #header, body.high-contrast #mobileMenu, body.high-contrast #lightbox,
+body.high-contrast .a11y-panel, body.high-contrast .skip-link { background-color: #000 !important; }
+body.high-contrast .a11y-panel { border: 2px solid #fff !important; }
+/* Textos sobre foto/vídeo ganham fundo preto para garantir a leitura */
+body.high-contrast #topo h1, body.high-contrast #topo h1 + p, body.high-contrast #topo p,
+body.high-contrast #moradores h2, body.high-contrast #podcast h2 {
+  background-color: #000 !important; padding: .25em .5em; border-radius: .25rem;
+}
+/* Links e destaques em amarelo (contraste 14:1 sobre preto) */
+body.high-contrast a, body.high-contrast a *, body.high-contrast .highlight-sem,
+body.high-contrast .q-mark, body.high-contrast .stat-num, body.high-contrast .tl-item.active .tl-year { color: #FFE14D !important; }
+body.high-contrast a { text-decoration: underline !important; }
+body.high-contrast .dev-signature, body.high-contrast .dev-signature * { opacity: 1; text-decoration: none !important; }
+/* Botões com contorno visível */
+body.high-contrast button, body.high-contrast .btn-primary, body.high-contrast .btn-ghost, body.high-contrast .btn-spotify {
+  background-color: #000 !important; border: 2px solid #FFE14D !important; color: #FFE14D !important;
+}
+body.high-contrast button :where(*:not(svg, path, circle)) { color: #FFE14D !important; }
+body.high-contrast .lb-trigger, body.high-contrast .tl-item { border: 0 !important; }
+body.high-contrast .tl-item.active { outline: 2px solid #FFE14D; outline-offset: -2px; }
+body.high-contrast .a11y-panel button[aria-pressed="true"] { background-color: #FFE14D !important; color: #000 !important; }
+/* Cartões e blocos ganham borda branca no lugar do fundo */
+body.high-contrast .stat-card, body.high-contrast .car-slide, body.high-contrast .doc-card, body.high-contrast .callout,
+body.high-contrast .tl-panel, body.high-contrast .diary-fig, body.high-contrast .gal-card { border: 1px solid #fff !important; }
+/* Elementos gráficos que dependem de cor de fundo */
+body.high-contrast .tl-dot { background-color: #fff !important; border-color: #000 !important; }
+body.high-contrast .tl-item.active .tl-dot { background-color: #FFE14D !important; }
+body.high-contrast .car-dot { background-color: #777 !important; border: 0 !important; }
+body.high-contrast .car-dot.active { background-color: #FFE14D !important; }
+body.high-contrast .tl-item::before, body.high-contrast .sub-title::before, body.high-contrast .diary-date::after { background: #fff !important; }
+body.high-contrast :focus-visible { outline-color: #FFE14D !important; box-shadow: 0 0 0 6px #fff !important; }
 
 /* ---------- Assinatura do desenvolvedor ---------- */
 .dev-signature {

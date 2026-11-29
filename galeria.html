@@ -38,7 +38,7 @@
 </head>
 <body class="font-sans text-ink bg-white antialiased overflow-x-hidden">
 
-  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo principal</a>
 
   <!-- ===================== CABEÇALHO / MENU ===================== -->
   <header id="header" class="fixed inset-x-0 top-0 z-50 transition-all duration-300 is-solid">
@@ -72,10 +72,10 @@
     </div>
   </header>
 
-  <main id="conteudo" class="pt-28 pb-20 sm:pt-32 sm:pb-28">
+  <main id="conteudo" tabindex="-1" class="pt-28 pb-20 sm:pt-32 sm:pb-28">
     <div id="topo" class="mx-auto max-w-7xl px-5">
       <div class="border-b border-sand pb-8">
-        <a href="./index.html" class="inline-block text-xs font-bold uppercase tracking-widest text-amber-dark hover:underline">← Voltar para a reportagem</a>
+        <a href="./index.html" class="inline-block text-xs font-bold uppercase tracking-widest text-amber-dark hover:underline"><span aria-hidden="true">←</span> Voltar para a reportagem</a>
         <h1 class="mt-3 text-3xl font-light uppercase tracking-wide sm:text-5xl">GALERIA DE FOTOS</h1>
         <p class="mt-2 text-sm text-ink/70 sm:text-base">Fotos: Vitória Smarci e Daniel Chapaval</p>
       </div>
@@ -106,14 +106,14 @@
           <span class="dev-signature__name">CAMUTZE</span>
           <span class="dev-signature__sub">SOLUTIONS</span>
         </a>
-        <a href="./index.html#topo" class="btn-ghost mt-4 inline-block text-xs">Voltar ao topo ↑</a>
+        <a href="#topo" class="btn-ghost mt-4 inline-block text-xs">Voltar ao topo <span aria-hidden="true">↑</span></a>
       </div>
     </div>
   </footer>
 
   <!-- ===================== LIGHTBOX (ampliar fotos) ===================== -->
   <div id="lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/90 p-4" role="dialog" aria-modal="true" aria-label="Foto ampliada">
-    <button id="lbClose" type="button" class="absolute right-5 top-4 z-10 text-4xl leading-none text-white hover:text-amber" aria-label="Fechar">×</button>
+    <button id="lbClose" type="button" class="absolute right-5 top-4 z-10 text-4xl leading-none text-white hover:text-amber" aria-label="Fechar foto ampliada">×</button>
     <button id="lbPrev" type="button" class="lb-nav left-3 sm:left-5" aria-label="Foto anterior">‹</button>
     <button id="lbNext" type="button" class="lb-nav right-3 sm:right-5" aria-label="Próxima foto">›</button>
     <figure class="flex max-h-full w-full max-w-5xl flex-col items-center">

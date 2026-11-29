@@ -38,7 +38,7 @@
 </head>
 <body class="font-sans text-ink bg-white antialiased overflow-x-hidden">
 
-  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo principal</a>
 
   <!-- ===================== CABEÇALHO / MENU ===================== -->
   <header id="header" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
@@ -72,17 +72,17 @@
     </div>
   </header>
 
-  <main id="conteudo">
+  <main id="conteudo" tabindex="-1">
     <!-- ===================== CAPA (vídeo) ===================== -->
     <section id="topo" class="relative flex min-h-[100svh] items-center justify-center overflow-hidden">
-      <video class="absolute inset-0 h-full w-full object-cover" autoplay muted loop playsinline preload="metadata" poster="./src/maps/mata_e_agua.jpg" aria-hidden="true">
+      <video id="heroVideo" class="absolute inset-0 h-full w-full object-cover" muted loop playsinline preload="metadata" poster="./src/maps/mata_e_agua.jpg" aria-hidden="true">
         <source src="./src/videos/video_ilha.mp4" type="video/mp4" />
       </video>
       <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/25 to-forest/80"></div>
 
       <div class="relative z-10 px-6 text-center text-white">
         <h1 class="reveal text-4xl font-light tracking-[0.12em] sm:text-6xl lg:text-7xl">
-          ILHA <span class="highlight-sem font-extrabold" tabindex="0">SEM</span> ESTADO?
+          ILHA <span class="highlight-sem font-extrabold">SEM</span> ESTADO?
         </h1>
         <p class="reveal mx-auto mt-6 max-w-2xl text-[11px] font-medium uppercase leading-relaxed tracking-[0.35em] text-white/95 sm:text-sm" style="transition-delay:.15s">
           A vida, os desafios e as transformações da comunidade da Vila das Peças
@@ -146,7 +146,7 @@
         </div>
 
         <!-- Painel de detalhe do ponto selecionado -->
-        <div id="timelinePanel" class="tl-panel mx-auto mt-8 max-w-2xl rounded-2xl bg-white p-6 text-center shadow-md" aria-live="polite"></div>
+        <div id="timelinePanel" class="tl-panel mx-auto mt-8 max-w-2xl rounded-2xl bg-white p-6 text-center shadow-md" role="tabpanel" aria-live="polite" aria-atomic="true"></div>
       </div>
     </section>
 
@@ -180,14 +180,14 @@
     </section>
 
     <article class="mx-auto max-w-3xl px-5 py-20 sm:py-24">
-      <h3 class="sub-title reveal ">Biodiversidade e monitoramento ambiental</h3>
+      <h2 class="sub-title reveal ">Biodiversidade e monitoramento ambiental</h2>
       <div class="reveal mt-6 space-y-5">
         <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">Situada em um ambiente estuarino de grande diversidade biológica, botos-cinza, tartarugas marinhas, raias, tubarões, aves e diferentes espécies de peixes compõem a fauna da região. Essa riqueza de espécies faz do litoral paranaense um espaço importante para a pesquisa científica e para a conservação dos ecossistemas costeiros. Camila Domit, pesquisadora e professora universitária, que coordena trabalhos de ecologia e conservação no litoral, acompanha a região desde 2002. Sua atuação envolve o monitoramento da biodiversidade marinha e o estudo das relações entre presença humana, atividades econômicas e conservação ambiental.</p>
         <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">Para a pesquisadora, os botos são importantes indicadores das condições dos ecossistemas. Por ocuparem uma posição relevante na cadeia alimentar e manter contato constante com o ambiente, esses animais podem ajudar a identificar alterações ecológicas. No entanto, afirma não ser isso o suficiente para atestar a qualidade da água ou descartar a presença de contaminantes. Uma avaliação ambiental exige monitoramento contínuo e análise de diferentes indicadores.</p>
       </div>
       <blockquote class="quote-block reveal mt-12"><p><span class="q-mark q-open" aria-hidden="true">"</span>Como é que a gente dá voz para os animais em uma mesa de discussão, como é que a gente consegue dialogar com as pessoas para construir essa empatia entre os modos de vida tradicionais e os modos de vida da própria fauna?<span class="q-mark q-close" aria-hidden="true">"</span>.<span class="quote-cite">Camila Domit, pesquisadora da UFPR.</span></p></blockquote>
 
-      <h3 class="sub-title reveal mt-16">Moradores e qualidade de vida, relação a melhorar</h3>
+      <h2 class="sub-title reveal mt-16">Moradores e qualidade de vida, relação a melhorar</h2>
       <div class="reveal mt-6 space-y-5">
         <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">A preservação da biodiversidade não se resume à proteção dos animais e dos ambientes naturais. Para quem vive na ilha, a relação com o território também passa pelo acesso à água, pela pesca, pela saúde e pelas condições de moradia. É nesse ponto que a conservação encontra um dos problemas mais urgentes da comunidade. A Portaria nº 2.914/2011, do Ministério da Saúde, estabelece regras para o controle e a vigilância da qualidade da água destinada ao consumo humano. Entre as exigências estão procedimentos de desinfecção e monitoramento da água distribuída coletivamente.</p>
         <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">Segundo a médica Mariana Balduzzi, moradora da Vila, que atendeu comunidades das ilhas de Guaraqueçaba até o início de 2026, a água do rio Puruquara que abastece a Vila das Peças não recebe tratamento e não passa por análises periódicas. A situação também foi relatada por outros moradores entrevistados. As fontes de abastecimento não contam com monitoramento regular dos órgãos ambientais, da Companhia de Saneamento do Paraná (Sanepar) ou da prefeitura municipal — informações confirmadas por telefone pelo setor de análise da água da Sanepar e por funcionário de epidemiologia da prefeitura municipal. A proximidade entre poços e fossas rudimentares aumenta o risco de contaminação da população por coliformes fecais e bactérias como a <i> Escherichia coli</i>. </p>
@@ -215,7 +215,7 @@
 
     <!-- foto_60 com legenda -->
     <figure class="reveal mx-auto max-w-5xl px-5">
-      <button type="button" class="lb-trigger block w-full overflow-hidden rounded-2xl shadow-lg" data-src="./src/galeria/foto_60.jpg" data-cap="Barcos e motos aquáticas em frente um restaurante local voltado para atender turistas. Foto: Vitória Smarci" data-group="reportagem" aria-label="Ampliar foto">
+      <button type="button" class="lb-trigger block w-full overflow-hidden rounded-2xl shadow-lg" data-src="./src/galeria/foto_60.jpg" data-cap="Barcos e motos aquáticas em frente um restaurante local voltado para atender turistas. Foto: Vitória Smarci" data-group="reportagem" aria-label="Ampliar foto: barcos e motos aquáticas em frente a um restaurante local">
         <img src="./src/galeria/foto_60.jpg" alt="Barcos e motos aquáticas em frente a um restaurante local" loading="lazy" class="aspect-[16/9] w-full object-cover transition-transform duration-700 hover:scale-[1.03]" />
       </button>
       <figcaption class="photo-cap">Barcos e motos aquáticas em frente um restaurante local voltado para atender turistas. Foto: Vitória Smarci</figcaption>
@@ -223,7 +223,7 @@
 
     <!-- ===================== ACESSO À TERRA (página 8) ===================== -->
     <article class="mx-auto max-w-3xl px-5 py-20 sm:py-24">
-      <h3 class="sub-title reveal ">Acesso à terra e alterações na alimentação</h3>
+      <h2 class="sub-title reveal ">Acesso à terra e alterações na alimentação</h2>
       <div class="reveal mt-6 space-y-5">
         <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">Ao longo de sua história, a Vila das Peças enfrentou disputas pela permanência de moradores no território, mudanças nos modos de vida e restrições às atividades tradicionais. Essas transformações também chegaram à alimentação. Durante gerações, as famílias cultivaram mandioca, feijão, milho e abóbora, criaram animais e tiraram do mar parte importante de seu sustento. Com as limitações impostas às práticas tradicionais, muitas passaram a depender de alimentos comprados e de produtos industrializados.</p>
         <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">Nas mercearias locais, os alimentos ultraprocessados ocupam cada vez mais espaço. Com as proibições da caça e limitação da pesca determinados por órgãos ambientais e outras entidades reguladoras da atividade, os moradores passaram a depender mais de produtos comprados do que produzidos em seu território, muitos deles de preparo rápido. A mandioca, antes presente na alimentação a cotidiana, foi substituída pelo macarrão; o peixe, pelo frango e pelos embutidos. Sem o cultivo regular de frutas, verduras e legumes, refrigerantes e outros produtos industrializados se tornaram mais frequentes nas prateleiras.</p>
@@ -254,7 +254,7 @@
     <!-- ===================== ALTERAÇÕES CLIMÁTICAS (páginas 10 e 11) ===================== -->
     <section class="bg-forest py-20 text-white sm:py-24">
       <article class="mx-auto max-w-3xl px-5">
-        <h3 class="sub-title sub-title--light reveal">Alterações climáticas e riscos socioambientais</h3>
+        <h2 class="sub-title sub-title--light reveal">Alterações climáticas e riscos socioambientais</h2>
         <div class="reveal mt-6 space-y-5 on-dark">
           <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">Às pressões imobiliárias, do turismo, da falta de infraestrutura básica e de determinações legais sobre o território soma-se à ameaça das mudanças climáticas. Relatórios do Painel Intergovernamental sobre Mudanças Climáticas (IPCC), de 2022, e do Instituto Mater Natura, de 2024, apontam para a elevação do nível do mar nas próximas décadas. Na Ilha das Peças, onde o relevo é predominantemente plano e há áreas próximas ao nível do mar, esse cenário aumenta a preocupação com o futuro das áreas habitadas. Os alagamentos já fazem parte da rotina dos moradores, especialmente nos períodos de chuva.</p>
           <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">As mudanças no clima também se manifestam em ondas de calor, quedas acentuadas de temperatura e episódios de ciclones subtropicais. Para uma comunidade cujo deslocamento depende das embarcações e que dispõe de infraestrutura limitada, eventos extremos representam riscos adicionais. A falta de monitoramento das condições do mar dificulta o planejamento e deixa os pescadores mais expostos às mudanças que afetam sua atividade cotidiana. Sem informações suficientes sobre os riscos e sem uma estrutura adequada para responder a emergências, a comunidade enfrenta dificuldades para se preparar e se adaptar.</p>
@@ -272,7 +272,7 @@
     <figure class="reveal mx-auto mt-20 max-w-5xl px-5">
       
     <!--arrumei, pq a vitoria tinha colodo no drive e eu nao vi -->
-      <button type="button" class="lb-trigger block w-full overflow-hidden rounded-2xl shadow-lg" data-src="./src/fotos_convertidas/casa_de_turista.jpg" data-cap="Casa do empresário Marcos Rogério Greca, construída de forma irregular. Foto: Manoel Salvador." data-group="reportagem" aria-label="Ampliar foto">
+      <button type="button" class="lb-trigger block w-full overflow-hidden rounded-2xl shadow-lg" data-src="./src/fotos_convertidas/casa_de_turista.jpg" data-cap="Casa do empresário Marcos Rogério Greca, construída de forma irregular. Foto: Manoel Salvador." data-group="reportagem" aria-label="Ampliar foto: casa de veraneio construída de forma irregular">
         <img src="./src/diario/casa_de_turista.jpg" onerror="this.onerror=null;this.src='./src/foto_exempo.jpg'" alt="Casa de veraneio construída de forma irregular na Ilha das Peças" loading="lazy" class="aspect-[16/9] w-full object-cover transition-transform duration-700 hover:scale-[1.03]" />
       </button>
       <figcaption class="photo-cap">Casa do empresário Marcos Rogério Greca, construída de forma irregular. Foto: Manoel Salvador.</figcaption>
@@ -280,7 +280,7 @@
 
     <!-- ===================== MODOS DE VIDA À MESA (página 12) ===================== -->
     <article class="mx-auto max-w-3xl px-5 py-20 sm:py-24">
-      <h3 class="sub-title reveal ">Modos de vida à mesa</h3>
+      <h2 class="sub-title reveal ">Modos de vida à mesa</h2>
       <div class="reveal mt-6">
         <p class="text-left sm:text-justify hyphens-auto leading-relaxed text-ink/85 ">A relação entre conservação ambiental e condições de vida é parte do trabalho de Jaqueline Pereira de Andrade. Técnica em Agropecuária e advogada formada pela Universidade Federal do Paraná, pelo Programa Nacional de Educação na Reforma Agrária (Pronera), ela é assessora jurídica da organização Terra de Direitos, onde atua na defesa dos direitos territoriais e das comunidades tradicionais.</p>
       </div>
@@ -375,7 +375,7 @@
             <h2 class="reveal text-3xl font-light uppercase tracking-wide sm:text-5xl">GALERIA DE FOTOS</h2>
             <p class="mt-2 text-sm text-ink/70 sm:text-base">Fotos: Vitória Smarci e Daniel Chapaval</p>
           </div>
-          <a href="./galeria.html" class="btn-primary">Abrir galeria completa →</a>
+          <a href="./galeria.html" class="btn-primary">Abrir galeria completa <span aria-hidden="true">→</span></a>
         </div>
         <!-- Somente as fotos, sem legendas (gerada pelo js/main.js) -->
         <div id="galeriaPreview" class="mt-12 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3"></div>
@@ -516,14 +516,14 @@
           <span class="dev-signature__name">CAMUTZE</span>
           <span class="dev-signature__sub">SOLUTIONS</span>
         </a>
-        <a href="#topo" class="btn-ghost mt-4 inline-block text-xs">Voltar ao topo ↑</a>
+        <a href="#topo" class="btn-ghost mt-4 inline-block text-xs">Voltar ao topo <span aria-hidden="true">↑</span></a>
       </div>
     </div>
   </footer>
 
   <!-- ===================== LIGHTBOX (ampliar fotos) ===================== -->
   <div id="lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/90 p-4" role="dialog" aria-modal="true" aria-label="Foto ampliada">
-    <button id="lbClose" type="button" class="absolute right-5 top-4 z-10 text-4xl leading-none text-white hover:text-amber" aria-label="Fechar">×</button>
+    <button id="lbClose" type="button" class="absolute right-5 top-4 z-10 text-4xl leading-none text-white hover:text-amber" aria-label="Fechar foto ampliada">×</button>
     <button id="lbPrev" type="button" class="lb-nav left-3 sm:left-5" aria-label="Foto anterior">‹</button>
     <button id="lbNext" type="button" class="lb-nav right-3 sm:right-5" aria-label="Próxima foto">›</button>
     <figure class="flex max-h-full w-full max-w-5xl flex-col items-center">
